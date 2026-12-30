@@ -76,9 +76,15 @@ jobs:
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
+          pkg=$(grep -oP 'applicationId\s*=\s*"\K[^"]+' app/build.gradle.kts | head -1)
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
-            echo "google-services.json written from secret."
+            if grep -q "\"package_name\": *\"$pkg\"" app/google-services.json; then
+              echo "google-services.json written from secret (package $pkg)."
+            else
+              rm app/google-services.json
+              echo "::warning::The GOOGLE_SERVICES_JSON secret has no Android app for package $pkg: this APK runs in guest mode only. Add the app in Firebase and re-download the file."
+            fi
           else
             echo "::warning::GOOGLE_SERVICES_JSON secret is not set: this APK runs in guest mode only."
           fi

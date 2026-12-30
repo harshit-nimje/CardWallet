@@ -45,8 +45,14 @@ jobs:
       - name: Ensure Keystores & Env Files Exist for CI Build
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           touch .env
+          # An unset secret arrives as an empty string, which would override the keystore's
+          # built-in "android" password and fail packaging. Fall back when it is empty.
+          [ -n "$STORE_PASSWORD" ] || echo "STORE_PASSWORD=android" >> "$GITHUB_ENV"
+          [ -n "$KEY_PASSWORD" ] || echo "KEY_PASSWORD=android" >> "$GITHUB_ENV"
           if [ ! -f "debug.keystore" ]; then
             keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug, O=Android, C=US"
           fi
@@ -58,8 +64,6 @@ jobs:
 
       - name: Build Debug & Release APKs
         env:
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: ./gradlew assembleDebug assembleRelease --no-daemon
 

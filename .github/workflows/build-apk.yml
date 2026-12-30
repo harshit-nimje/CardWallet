@@ -62,7 +62,9 @@ jobs:
           echo "KEY_PASSWORD=${KEY_PASSWORD:-android}" >> "$GITHUB_ENV"
 
       - name: Build release APK
-        run: ./gradlew :app:assembleRelease --no-daemon --build-cache
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon --build-cache
 
       - name: Read version
         id: ver

@@ -65,7 +65,7 @@ fun WalletDeckScreen(viewModel: WalletViewModel, onCardClick: (BusinessCard) -> 
             if (selecting) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 val tint = MaterialTheme.colorScheme.primaryContainer
                 val picked = { cards.filter { it.id in selected } }
-                MorphButton(Icons.Rounded.SelectAll, "Select all", tint) { viewModel.selectAllCards() }
+                MorphButton(Icons.Rounded.SelectAll, "Select all", tint) { viewModel.selectAllCards(cards) }
                 MorphButton(Icons.Rounded.Label, "Tag", tint) { tag = "" }
                 MorphButton(Icons.Rounded.Share, "Share as vCard", tint) { VCardExporter.shareCardsAsVcf(context, picked()) }
                 MorphButton(Icons.Rounded.TableChart, "Share as CSV", tint) { VCardExporter.shareCardsAsCsv(context, picked()) }

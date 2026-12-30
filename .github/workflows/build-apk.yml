@@ -70,6 +70,19 @@ jobs:
           echo "Signing key OK:"
           keytool -list -keystore my-upload-key.jks -storepass "$STORE_PASSWORD" -alias upload | grep -iE "alias|SHA"
 
+      # google-services.json is not in the repo; it comes from the GOOGLE_SERVICES_JSON secret.
+      # Without it the app builds and runs in guest mode, but sign-in and sync stay off.
+      - name: Add Firebase config
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            echo "google-services.json written from secret."
+          else
+            echo "::warning::GOOGLE_SERVICES_JSON secret is not set: this APK runs in guest mode only."
+          fi
+
       - name: Build release APK
         run: |
           chmod +x gradlew

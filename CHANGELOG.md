@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-12-30
+
+### Crash on launch
+- The app no longer crashes when built without `google-services.json`; it runs in guest mode.
+- CI writes that file from the `GOOGLE_SERVICES_JSON` secret.
+
 ## 2.0.0 — 2026-12-30
 
 ### Motion and touch

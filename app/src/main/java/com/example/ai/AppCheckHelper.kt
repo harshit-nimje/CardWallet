@@ -20,6 +20,20 @@ fun configureAppCheck(context: Context, intent: Intent?) {
         if (FirebaseApp.getApps(context).isEmpty()) {
             FirebaseApp.initializeApp(context)
         }
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            // Built without google-services.json: every Firebase.auth call would crash at launch.
+            // Placeholder options keep guest mode working; sign-in and sync stay unavailable.
+            Log.e(TAG, "google-services.json missing: running without cloud features")
+            FirebaseApp.initializeApp(
+                context,
+                com.google.firebase.FirebaseOptions.Builder()
+                    .setApplicationId("1:1:android:1")
+                    .setApiKey("missing")
+                    .setProjectId("missing")
+                    .build()
+            )
+            return
+        }
 
         if (BuildConfig.DEBUG) {
             val debugToken = intent?.getStringExtra(DEBUG_TOKEN_EXTRA)

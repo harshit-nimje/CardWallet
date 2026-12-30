@@ -88,8 +88,7 @@ fun WalletDeckScreen(viewModel: WalletViewModel, onCardClick: (BusinessCard) -> 
                     colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
                 Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("ALL" to "All", "PHYSICAL" to "Paper", "VIRTUAL" to "Digital").forEach { (key, label) ->
-                        androidx.compose.material3.ToggleButton(filter == key, { viewModel.setCardTypeFilter(key) }, Modifier.tactile(),
-                            shapes = androidx.compose.material3.ToggleButtonDefaults.shapes(com.example.ui.theme.ExpressiveShapes.small, com.example.ui.theme.ExpressiveShapes.extraSmall, com.example.ui.theme.ExpressiveShapes.small)) { Text(label) }
+                        androidx.compose.material3.ToggleButton(filter == key, { viewModel.setCardTypeFilter(key) }, Modifier.tactile()) { Text(label) }
                     }
                 }
             }

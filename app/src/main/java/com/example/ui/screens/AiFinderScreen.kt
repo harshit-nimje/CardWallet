@@ -228,7 +228,7 @@ fun AiFinderScreen(
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
                         text = "wallet.",
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Black,
                         letterSpacing = (-0.5).sp
@@ -265,7 +265,7 @@ fun AiFinderScreen(
                 // Bold hero headline for network problem solving
                 Text(
                     text = "Who in your network\ncan help?",
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 34.sp,
                     fontWeight = FontWeight.ExtraBold,
                     lineHeight = 40.sp,
@@ -438,7 +438,7 @@ fun AiFinderScreen(
                                             )
                                             Text(
                                                 text = match.reasoning,
-                                                color = Color.White,
+                                                color = TextPrimary,
                                                 fontSize = 13.sp,
                                                 lineHeight = 18.sp,
                                                 modifier = Modifier.padding(top = 4.dp)
@@ -459,7 +459,7 @@ fun AiFinderScreen(
                                                 },
                                                 colors = ButtonDefaults.buttonColors(
                                                     containerColor = PastelSand,
-                                                    contentColor = Color(0xFF1E1A16)
+                                                    contentColor = Color.White
                                                 ),
                                                 shape = RoundedCornerShape(20.dp),
                                                 modifier = Modifier.weight(1f)
@@ -488,7 +488,7 @@ fun AiFinderScreen(
                                                     modifier = Modifier.size(16.dp)
                                                 )
                                                 Spacer(modifier = Modifier.width(6.dp))
-                                                Text("WhatsApp", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                                Text("WhatsApp", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                                             }
                                         }
                                     }
@@ -564,7 +564,7 @@ fun AiFinderScreen(
                             value = queryText,
                             onValueChange = { queryText = it },
                             textStyle = TextStyle(
-                                color = Color.White,
+                                color = TextPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium
                             ),
@@ -604,7 +604,7 @@ fun AiFinderScreen(
                             Icon(
                                 imageVector = Icons.Rounded.ArrowUpward,
                                 contentDescription = "Search",
-                                tint = if (queryText.isNotBlank()) Color.White else Color(0x66FFFFFF),
+                                tint = if (queryText.isNotBlank()) TextPrimary else Color(0x66FFFFFF),
                                 modifier = Modifier.size(20.dp)
                             )
                         }

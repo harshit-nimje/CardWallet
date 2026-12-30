@@ -735,7 +735,7 @@ fun ScanCardScreen(
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Button(
                                     onClick = { cameraPermissionLauncher.launch(Manifest.permission.CAMERA) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color(0xFF022C22)),
+                                    colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color.White),
                                     shape = RoundedCornerShape(20.dp)
                                 ) {
                                     Text("Grant Camera Permission", fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -930,7 +930,7 @@ fun ScanCardScreen(
                                     },
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = PastelMint,
-                                        contentColor = Color(0xFF022C22)
+                                        contentColor = Color.White
                                     ),
                                     shape = RoundedCornerShape(16.dp),
                                     modifier = Modifier.fillMaxWidth().height(38.dp)
@@ -1271,7 +1271,7 @@ fun ScanCardScreen(
                 shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
-                    contentColor = Color(0xFF022C22)
+                    contentColor = Color.White
                 )
             ) {
                 Text(
@@ -1307,7 +1307,7 @@ fun ScanCardScreen(
                                 onSaved()
                             }
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color(0xFF022C22))
+                        colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color.White)
                     ) {
                         Text("Update Existing", fontWeight = FontWeight.Bold)
                     }
@@ -1568,8 +1568,8 @@ private fun scanOutlinedColors() = OutlinedTextFieldDefaults.colors(
     unfocusedContainerColor = DarkSurfaceVariant,
     focusedBorderColor = PastelMint,
     unfocusedBorderColor = DarkBorder,
-    focusedTextColor = Color.White,
-    unfocusedTextColor = Color.White
+    focusedTextColor = com.example.ui.theme.TextPrimary,
+    unfocusedTextColor = com.example.ui.theme.TextPrimary
 )
 
 @Composable

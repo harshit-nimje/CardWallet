@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0 — 2026-12-30
+
+### Redesign
+- New home screen: large heading, pill search, colourful cards that expand in place with a 3D card and morphing action buttons.
+- Persistent floating dock with an expanding selected tab and a morphing scan button.
+- Warm light theme replaces the black fintech look.
+
 ## 2.0.1 — 2026-12-30
 
 ### Crash on launch

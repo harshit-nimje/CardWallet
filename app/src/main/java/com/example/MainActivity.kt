@@ -1,5 +1,7 @@
 package com.example
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -59,7 +61,10 @@ class MainActivity : ComponentActivity() {
         // STEP 1: Mandatory App Check contract with launch intent before UI/ViewModels
         configureAppCheck(this, intent)
 
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = androidx.activity.SystemBarStyle.light(0, 0),
+            navigationBarStyle = androidx.activity.SystemBarStyle.light(0, 0)
+        )
 
         setContent {
             AppRoot()
@@ -78,7 +83,7 @@ fun AppRoot(
     val isGuest by viewModel.isGuestMode.collectAsState()
 
     MyApplicationTheme(
-        darkTheme = true,
+        darkTheme = false,
         dynamicColor = useMaterialDynamicTheme,
         palette = selectedPaletteTheme
     ) {
@@ -143,9 +148,11 @@ fun WalletMainFlow(
     val useMaterialTheme by viewModel.useMaterialDynamicTheme.collectAsState()
     val paletteTheme by viewModel.selectedPaletteTheme.collectAsState()
 
-    MyApplicationTheme(darkTheme = true, dynamicColor = useMaterialTheme, palette = paletteTheme) {
+    MyApplicationTheme(darkTheme = false, dynamicColor = useMaterialTheme, palette = paletteTheme) {
         // System back returns to the wallet instead of closing the app
         androidx.activity.compose.BackHandler(currentScreen != WalletScreen.Deck) { currentScreen = WalletScreen.Deck }
+        val tabs = listOf(WalletScreen.Deck, WalletScreen.AiFinder, WalletScreen.ContactsImport, WalletScreen.Settings)
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         AnimatedContent(
             targetState = currentScreen,
             transitionSpec = {
@@ -154,26 +161,12 @@ fun WalletMainFlow(
                 (androidx.compose.animation.slideInHorizontally(spring) { dir * it / 5 } + fadeIn()) togetherWith
                     (androidx.compose.animation.slideOutHorizontally(spring) { -dir * it / 5 } + fadeOut())
             },
-            label = "screen_transition"
+            label = "screen_transition",
+            modifier = Modifier.padding(bottom = if (currentScreen in tabs.drop(1)) 96.dp else 0.dp)
         ) { screen ->
             when (screen) {
                 is WalletScreen.Deck -> {
-                    WalletDeckScreen(
-                        viewModel = viewModel,
-                        onCardClick = { card -> currentScreen = WalletScreen.Detail(card) },
-                        onNavigateScan = { currentScreen = WalletScreen.Scan },
-                        onNavigateAiFinder = { currentScreen = WalletScreen.AiFinder },
-                        onNavigateContactsImport = { currentScreen = WalletScreen.ContactsImport },
-                        onNavigateSettings = { currentScreen = WalletScreen.Settings },
-                        onSignOut = {
-                            signOutUser(
-                                context = context,
-                                credentialManager = credentialManager,
-                                onSignOutComplete = onSignOutRequested,
-                                scope = coroutineScope
-                            )
-                        }
-                    )
+                    WalletDeckScreen(viewModel) { card -> currentScreen = WalletScreen.Detail(card) }
                 }
                 is WalletScreen.Detail -> {
                     CardDetailScreen(
@@ -218,6 +211,18 @@ fun WalletMainFlow(
                     )
                 }
             }
+        }
+        androidx.compose.animation.AnimatedVisibility(
+            currentScreen in tabs, Modifier.align(androidx.compose.ui.Alignment.BottomCenter),
+            enter = androidx.compose.animation.slideInVertically { it },
+            exit = androidx.compose.animation.slideOutVertically { it }
+        ) {
+            com.example.ui.components.FloatingDock(
+                selected = tabs.indexOf(currentScreen).coerceAtLeast(0),
+                onSelect = { currentScreen = tabs[it] },
+                onScan = { currentScreen = WalletScreen.Scan }
+            )
+        }
         }
     }
 }

@@ -114,7 +114,7 @@ fun AuthScreen(
                 text = "CardWallet",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.ExtraBold,
-                color = Color.White,
+                color = com.example.ui.theme.TextPrimary,
                 letterSpacing = 1.sp
             )
 
@@ -169,7 +169,7 @@ fun AuthScreen(
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
-                    contentColor = Color(0xFF022C22)
+                    contentColor = Color.White
                 )
             ) {
                 if (isLoading) {

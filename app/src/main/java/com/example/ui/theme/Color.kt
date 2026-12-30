@@ -4,20 +4,20 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 // Smartly Muted Satisfying Pastel Palette (Non-minty, quiet luxury fintech aesthetic)
-val PastelSand = Color(0xFFCFBCFF)          // Warm cashmere sand (Primary brand accent)
-val PastelSandDark = Color(0xFF4A3788)
+val PastelSand = Color(0xFF6B46D9)          // Warm cashmere sand (Primary brand accent)
+val PastelSandDark = Color(0xFFE9DDFF)
 
-val PastelClay = Color(0xFFFFB1C8)          // Subdued terracotta / warm clay
-val PastelClayDark = Color(0xFF7B2949)
+val PastelClay = Color(0xFFB4265A)          // Subdued terracotta / warm clay
+val PastelClayDark = Color(0xFFFFD9E2)
 
-val PastelLavender = Color(0xFFE3B5FF)      // Soft lavender mist
-val PastelLavenderDark = Color(0xFF5B2A7A)
+val PastelLavender = Color(0xFF8E3FB8)      // Soft lavender mist
+val PastelLavenderDark = Color(0xFFF5D9FF)
 
-val PastelSlate = Color(0xFFA8C8FF)         // Muted steel slate
-val PastelSlateDark = Color(0xFF13468A)
+val PastelSlate = Color(0xFF1F62B8)         // Muted steel slate
+val PastelSlateDark = Color(0xFFD6E3FF)
 
-val PastelSage = Color(0xFF9BD8A0)          // Soft sage stone (Understated, non-neon)
-val PastelSageDark = Color(0xFF0F5223)
+val PastelSage = Color(0xFF1F7A45)          // Soft sage stone (Understated, non-neon)
+val PastelSageDark = Color(0xFFCDF2D6)
 
 // Backward-compatible semantic pastel aliases (remapped to muted, elegant non-neon tones)
 val PastelMint = PastelSand                 // Remapped away from neon green to sophisticated warm sand
@@ -26,10 +26,10 @@ val PastelPeach = PastelClay
 val PastelPeachDark = PastelClayDark
 val PastelSky = PastelSlate
 val PastelSkyDark = PastelSlateDark
-val PastelRose = Color(0xFFFFB4AB)
-val PastelRoseDark = Color(0xFF8C1D18)
-val PastelLemon = Color(0xFFF5C24C)
-val PastelLemonDark = Color(0xFF5C4300)
+val PastelRose = Color(0xFFBA1A1A)
+val PastelRoseDark = Color(0xFFFFDAD6)
+val PastelLemon = Color(0xFF8A6100)
+val PastelLemonDark = Color(0xFFFFE7A8)
 
 // Muted theme aliases for previous high-contrast tokens
 val NeonCyan = PastelSand
@@ -37,12 +37,12 @@ val ElectricPurple = PastelLavender
 val SunsetRose = PastelClay
 
 // Pure AMOLED Black & Refined Low-Glare Surfaces
-val DarkBackground = Color(0xFF100E17)
-val DarkSurface = Color(0xFF1C1A24)
-val DarkSurfaceVariant = Color(0xFF2B2835)
-val DarkSurfaceGlass = Color(0xF2121216)
-val DarkBorder = Color(0xFF3A3647)
-val DarkDivider = Color(0xFF1E1E24)
+val DarkBackground = Color(0xFFFFF8F1)
+val DarkSurface = Color(0xFFFFFFFF)
+val DarkSurfaceVariant = Color(0xFFF6ECE4)
+val DarkSurfaceGlass = Color(0xFFFFFBF7)
+val DarkBorder = Color(0xFFEADDD3)
+val DarkDivider = Color(0xFFF0E4DA)
 
 // Light Theme (Clean Minimal)
 val LightBackground = Color(0xFFF9F9FB)
@@ -50,9 +50,9 @@ val LightSurface = Color(0xFFFFFFFF)
 val LightSurfaceVariant = Color(0xFFF0F1F5)
 val LightBorder = Color(0xFFE2E4EB)
 
-val TextPrimary = Color(0xFFF4F4F6)
-val TextSecondary = Color(0xFFCAC4D4)
-val TextMuted = Color(0xFF938E9F)
+val TextPrimary = Color(0xFF231A2E)
+val TextSecondary = Color(0xFF5C5266)
+val TextMuted = Color(0xFF857A8F)
 
 // Soft Card Gradients - Tactile, Physical, Refined Materials
 // Tactile Card Finishes - Rich Luxury Gradients with High-Contrast Luminous Accents

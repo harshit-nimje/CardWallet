@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.TextPrimary
 import android.Manifest
 import android.content.pm.PackageManager
 import android.widget.Toast
@@ -157,13 +158,13 @@ fun ContactsImportScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = "Back",
-                    tint = Color.White
+                    tint = TextPrimary
                 )
             }
 
             Text(
                 text = "Contacts Import",
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -213,7 +214,7 @@ fun ContactsImportScreen(
                             Box(contentAlignment = Alignment.Center) {
                                 Text(
                                     text = "$businessCount",
-                                    color = if (selectedTab == 0) Color(0xFF022C22) else Color(0xFF94A3B8),
+                                    color = if (selectedTab == 0) Color.White else Color(0xFF94A3B8),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -255,8 +256,8 @@ fun ContactsImportScreen(
                 unfocusedContainerColor = DarkSurface,
                 focusedBorderColor = PastelMint,
                 unfocusedBorderColor = DarkBorder,
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White
+                focusedTextColor = TextPrimary,
+                unfocusedTextColor = TextPrimary
             ),
             modifier = Modifier
                 .fillMaxWidth()
@@ -284,7 +285,7 @@ fun ContactsImportScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Smart Business Filter Active",
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -305,13 +306,13 @@ fun ContactsImportScreen(
                             }
                         },
                         enabled = !isBatchImporting,
-                        colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color(0xFF022C22)),
+                        colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color.White),
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         modifier = Modifier.testTag("btn_import_all_business")
                     ) {
                         if (isBatchImporting) {
-                            CircularProgressIndicator(color = Color(0xFF022C22), modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                            CircularProgressIndicator(color = Color.White, modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                         } else {
                             Text("Import All ($businessCount)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
@@ -334,7 +335,7 @@ fun ContactsImportScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = if (selectedTab == 0) "No business contacts found" else "No contacts found",
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -403,7 +404,7 @@ private fun ContactRowItem(
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = contact.name.take(2).uppercase(),
-                            color = if (contact.isBusinessContact) PastelMint else Color.White,
+                            color = if (contact.isBusinessContact) PastelMint else TextPrimary,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.ExtraBold
                         )
@@ -416,7 +417,7 @@ private fun ContactRowItem(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = contact.name,
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -445,7 +446,7 @@ private fun ContactRowItem(
                             contact.businessReasons.take(2).forEach { reason ->
                                 Surface(
                                     shape = RoundedCornerShape(4.dp),
-                                    color = Color.White.copy(alpha = 0.08f)
+                                    color = TextPrimary.copy(alpha = 0.08f)
                                 ) {
                                     Text(
                                         text = reason,
@@ -468,7 +469,7 @@ private fun ContactRowItem(
                 shape = RoundedCornerShape(10.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
-                    contentColor = Color(0xFF022C22)
+                    contentColor = Color.White
                 ),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                 modifier = Modifier.testTag("btn_import_${contact.id}")

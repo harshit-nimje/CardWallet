@@ -489,7 +489,7 @@ fun SettingsScreen(
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = PastelMint,
-                                contentColor = Color(0xFF0F172A)
+                                contentColor = Color.White
                             ),
                             shape = RoundedCornerShape(16.dp)
                         ) {
@@ -507,7 +507,7 @@ fun SettingsScreen(
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = PastelLavender,
-                                contentColor = Color(0xFF0F172A)
+                                contentColor = Color.White
                             ),
                             shape = RoundedCornerShape(16.dp)
                         ) {
@@ -553,8 +553,8 @@ fun SettingsScreen(
                                 .height(140.dp),
                             shape = RoundedCornerShape(16.dp),
                             colors = OutlinedTextFieldDefaults.colors(
-                                focusedTextColor = Color.White,
-                                unfocusedTextColor = Color.White,
+                                focusedTextColor = TextPrimary,
+                                unfocusedTextColor = TextPrimary,
                                 focusedBorderColor = PastelLavender,
                                 unfocusedBorderColor = DarkBorder,
                                 focusedContainerColor = DarkSurfaceVariant,
@@ -579,7 +579,7 @@ fun SettingsScreen(
                         },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = PastelMint,
-                            contentColor = Color(0xFF0F172A)
+                            contentColor = Color.White
                         ),
                         shape = RoundedCornerShape(16.dp)
                     ) {
@@ -627,7 +627,7 @@ fun SettingsScreen(
                         },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = PastelRose,
-                            contentColor = Color.White
+                            contentColor = TextPrimary
                         ),
                         shape = RoundedCornerShape(16.dp)
                     ) {

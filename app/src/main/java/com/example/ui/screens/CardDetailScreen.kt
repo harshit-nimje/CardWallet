@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.theme.TextPrimary
 import android.content.Intent
 import com.example.ui.components.tactile
 import android.net.Uri
@@ -149,13 +150,13 @@ fun CardDetailScreen(
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = "Back",
-                    tint = Color.White
+                    tint = TextPrimary
                 )
             }
 
             Text(
                 text = "Card Details",
-                color = Color.White,
+                color = TextPrimary,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -269,7 +270,7 @@ fun CardDetailScreen(
                             ) {
                                 Text(
                                     text = currentCard.name.ifBlank { "Primary" },
-                                    color = if (isPerson1Selected) PastelSand else Color.White,
+                                    color = if (isPerson1Selected) PastelSand else TextPrimary,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1
@@ -307,7 +308,7 @@ fun CardDetailScreen(
                             ) {
                                 Text(
                                     text = currentCard.secondaryName,
-                                    color = if (isPerson2Selected) PastelSand else Color.White,
+                                    color = if (isPerson2Selected) PastelSand else TextPrimary,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1
@@ -335,7 +336,7 @@ fun CardDetailScreen(
                 shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelSand,
-                    contentColor = Color(0xFF1E1A16)
+                    contentColor = Color.White
                 )
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -379,7 +380,7 @@ fun CardDetailScreen(
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "Call",
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -406,7 +407,7 @@ fun CardDetailScreen(
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "WhatsApp",
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -435,7 +436,7 @@ fun CardDetailScreen(
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "Email",
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -465,7 +466,7 @@ fun CardDetailScreen(
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                             text = "Web",
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
@@ -493,7 +494,7 @@ fun CardDetailScreen(
                     Icon(
                         imageVector = Icons.Rounded.Share,
                         contentDescription = "Share",
-                        tint = Color.White,
+                        tint = TextPrimary,
                         modifier = Modifier.size(15.dp)
                     )
                 }
@@ -542,7 +543,7 @@ fun CardDetailScreen(
                                     .background(brush)
                                     .border(
                                         width = if (isSelected) 2.5.dp else 1.dp,
-                                        color = if (isSelected) Color.White else Color.Transparent,
+                                        color = if (isSelected) TextPrimary else Color.Transparent,
                                         shape = RoundedCornerShape(24.dp)
                                     )
                                     .clickable {
@@ -594,7 +595,7 @@ fun CardDetailScreen(
                         Column {
                             Text(
                                 text = "Virtual Digital Card",
-                                color = Color.White,
+                                color = TextPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -758,7 +759,7 @@ fun CardDetailScreen(
                                     )
                                     Text(
                                         text = currentCard.address,
-                                        color = Color.White,
+                                        color = TextPrimary,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Medium,
                                         modifier = Modifier.padding(top = 2.dp)
@@ -833,7 +834,7 @@ fun CardDetailScreen(
                 title = {
                     Text(
                         text = "Save to Contacts",
-                        color = Color.White,
+                        color = TextPrimary,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp
                     )
@@ -853,7 +854,7 @@ fun CardDetailScreen(
                         },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = PastelSand,
-                            contentColor = Color(0xFF1E1A16)
+                            contentColor = Color.White
                         )
                     ) {
                         Text("Save Contact", fontWeight = FontWeight.Bold)
@@ -889,7 +890,7 @@ private fun DetailItem(label: String, value: String) {
         )
         Text(
             text = value,
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             softWrap = true,
@@ -904,6 +905,6 @@ private fun detailOutlinedColors() = OutlinedTextFieldDefaults.colors(
     unfocusedContainerColor = DarkSurfaceVariant,
     focusedBorderColor = PastelMint,
     unfocusedBorderColor = DarkBorder,
-    focusedTextColor = Color.White,
-    unfocusedTextColor = Color.White
+    focusedTextColor = TextPrimary,
+    unfocusedTextColor = TextPrimary
 )

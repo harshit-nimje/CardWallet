@@ -27,8 +27,14 @@ jobs:
           java-version: '21'
           cache: 'gradle'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      # ubuntu-latest ships the Android SDK (ANDROID_HOME). setup-android@v3 is gone: it
+      # still runs `sdkmanager tools`, a package Google retired, so it fails every run.
+      - name: Install Android SDK packages
+        run: |
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdk" ] || sdk="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)"
+          yes | "$sdk" --licenses > /dev/null || true
+          "$sdk" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew

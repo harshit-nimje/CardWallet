@@ -62,4 +62,11 @@ class ExampleUnitTest {
         assertTrue("Telephone line should be extracted", parsed.telephone.isNotBlank())
         assertTrue("Telephone should contain 022", parsed.telephone.contains("022") || parsed.telephone.contains("2868871"))
     }
+
+    @Test
+    fun largerPrintWinsName() {
+        val card = com.example.data.ocr.CardOcrHelper.parseLinesToCard(
+            listOf("Blue Harbor", "Asha Rao"), "", mapOf("Blue Harbor" to 20, "Asha Rao" to 60))
+        org.junit.Assert.assertEquals("Asha Rao", card.name)
+    }
 }

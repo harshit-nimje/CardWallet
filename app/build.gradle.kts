@@ -10,14 +10,16 @@ plugins {
 
 android {
   namespace = "com.example"
-  compileSdk = 36
+  compileSdk {
+    version = release(37) { minorApiLevel = 1 }
+  }
 
   defaultConfig {
     applicationId = "com.aistudio.cardwallet.vqkrtx"
     minSdk = 24
     targetSdk = 36
-    versionCode = 5
-    versionName = "2.2.0"
+    versionCode = 6
+    versionName = "2.3.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -108,6 +110,7 @@ dependencies {
   implementation(libs.coil.compose)
   implementation(libs.play.services.mlkit.text.recognition)
   implementation(libs.play.services.mlkit.barcode.scanning)
+  implementation(libs.play.services.mlkit.document.scanner)
   implementation(libs.zxing.core)
   implementation(libs.converter.moshi)
   implementation(libs.firebase.ai)
@@ -142,4 +145,10 @@ dependencies {
   debugImplementation(libs.androidx.compose.ui.tooling)
   "ksp"(libs.androidx.room.compiler)
   "ksp"(libs.moshi.kotlin.codegen)
+}
+
+kotlin {
+  compilerOptions {
+    optIn.add("androidx.compose.material3.ExperimentalMaterial3ExpressiveApi")
+  }
 }

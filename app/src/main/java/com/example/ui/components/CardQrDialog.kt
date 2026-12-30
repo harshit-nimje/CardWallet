@@ -98,7 +98,7 @@ fun CardQrDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(24.dp),
+            shape = com.example.ui.theme.ExpressiveShapes.medium,
             color = DarkSurface,
             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
             shadowElevation = 24.dp,
@@ -171,7 +171,7 @@ fun CardQrDialog(
                         listOf("vCard Contact", "Website URL").forEachIndexed { index, label ->
                             val isSel = qrMode == index
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = com.example.ui.theme.ExpressiveShapes.extraSmall,
                                 color = if (isSel) PastelSand.copy(alpha = 0.2f) else DarkSurfaceVariant,
                                 border = androidx.compose.foundation.BorderStroke(
                                     1.dp,
@@ -197,7 +197,7 @@ fun CardQrDialog(
 
                 // QR Code Display Card
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.small,
                     color = Color.White,
                     modifier = Modifier
                         .fillMaxWidth(0.85f)
@@ -210,9 +210,8 @@ fun CardQrDialog(
                         contentAlignment = Alignment.Center
                     ) {
                         if (isGenerating || qrBitmap == null) {
-                            CircularProgressIndicator(
+                            androidx.compose.material3.LoadingIndicator(
                                 color = Color(0xFF1E1A16),
-                                strokeWidth = 3.dp,
                                 modifier = Modifier.size(36.dp)
                             )
                         } else {
@@ -266,7 +265,7 @@ fun CardQrDialog(
                             containerColor = PastelSand,
                             contentColor = Color(0xFF1E1A16)
                         ),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.small,
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(imageVector = Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -289,7 +288,7 @@ fun CardQrDialog(
                             clipboard.setPrimaryClip(ClipData.newPlainText("Contact Info", info))
                             Toast.makeText(context, "Contact copied to clipboard", Toast.LENGTH_SHORT).show()
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.small,
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                         modifier = Modifier.weight(1f)
                     ) {

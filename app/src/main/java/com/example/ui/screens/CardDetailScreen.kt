@@ -333,7 +333,7 @@ fun CardDetailScreen(
                     .fillMaxWidth()
                     .height(52.dp)
                     .testTag("btn_save_to_contacts"),
-                shape = RoundedCornerShape(24.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.medium,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelSand,
                     contentColor = com.example.ui.theme.DarkSurface
@@ -366,7 +366,7 @@ fun CardDetailScreen(
                             val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phoneToUse"))
                             context.startActivity(intent)
                         },
-                        shape = RoundedCornerShape(20.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.medium,
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
@@ -393,7 +393,7 @@ fun CardDetailScreen(
                         onClick = {
                             GoogleContactsHelper.openWhatsApp(context, phoneToUse)
                         },
-                        shape = RoundedCornerShape(20.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.medium,
                         modifier = Modifier.weight(1.2f),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF25D366).copy(alpha = 0.5f))
@@ -422,7 +422,7 @@ fun CardDetailScreen(
                             val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${currentCard.email}"))
                             context.startActivity(intent)
                         },
-                        shape = RoundedCornerShape(20.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.medium,
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
@@ -452,7 +452,7 @@ fun CardDetailScreen(
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                             context.startActivity(intent)
                         },
-                        shape = RoundedCornerShape(20.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.medium,
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
@@ -487,7 +487,7 @@ fun CardDetailScreen(
                         }
                         context.startActivity(Intent.createChooser(sendIntent, "Share Business Card"))
                     },
-                    shape = RoundedCornerShape(20.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.medium,
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                 ) {
@@ -501,7 +501,7 @@ fun CardDetailScreen(
 
                 OutlinedButton(
                     onClick = { showQrDialog = true },
-                    shape = RoundedCornerShape(20.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.medium,
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelSand.copy(alpha = 0.5f))
                 ) {
@@ -517,7 +517,7 @@ fun CardDetailScreen(
             // Lively Pastel Finish Palette Picker
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(28.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.large,
                 color = DarkSurface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
             ) {
@@ -539,12 +539,12 @@ fun CardDetailScreen(
                             Box(
                                 modifier = Modifier
                                     .size(48.dp)
-                                    .clip(RoundedCornerShape(24.dp))
+                                    .clip(com.example.ui.theme.ExpressiveShapes.medium)
                                     .background(brush)
                                     .border(
                                         width = if (isSelected) 2.5.dp else 1.dp,
                                         color = if (isSelected) TextPrimary else Color.Transparent,
-                                        shape = RoundedCornerShape(24.dp)
+                                        shape = com.example.ui.theme.ExpressiveShapes.medium
                                     )
                                     .clickable {
                                         currentCard = currentCard.copy(cardColor = key)
@@ -568,7 +568,7 @@ fun CardDetailScreen(
 
             if (currentCard.isVirtual) {
                 Surface(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.medium,
                     color = PastelLavender.copy(alpha = 0.12f),
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelLavender.copy(alpha = 0.35f)),
                     modifier = Modifier.fillMaxWidth()
@@ -613,7 +613,7 @@ fun CardDetailScreen(
             // Contact Details Card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(28.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.large,
                 color = DarkSurface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
             ) {
@@ -767,7 +767,7 @@ fun CardDetailScreen(
                                 }
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Surface(
-                                        shape = RoundedCornerShape(16.dp),
+                                        shape = com.example.ui.theme.ExpressiveShapes.small,
                                         color = DarkSurfaceVariant,
                                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                                         modifier = Modifier
@@ -787,7 +787,7 @@ fun CardDetailScreen(
                                     }
 
                                     Surface(
-                                        shape = RoundedCornerShape(16.dp),
+                                        shape = com.example.ui.theme.ExpressiveShapes.small,
                                         color = PastelMint.copy(alpha = 0.15f),
                                         border = androidx.compose.foundation.BorderStroke(1.dp, PastelMint.copy(alpha = 0.5f)),
                                         modifier = Modifier

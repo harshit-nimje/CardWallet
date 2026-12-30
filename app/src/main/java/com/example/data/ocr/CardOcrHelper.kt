@@ -96,7 +96,9 @@ object CardOcrHelper {
                     val lines = visionText.textBlocks.flatMap { it.lines.map { line -> line.text.trim() } }
                         .filter { it.isNotBlank() }
                     val rawText = visionText.text
-                    val parsed = parseLinesToCard(lines, rawText)
+                    val heights = visionText.textBlocks.flatMap { it.lines }
+                        .associate { it.text.trim() to (it.boundingBox?.height() ?: 0) }
+                    val parsed = parseLinesToCard(lines, rawText, heights)
                     continuation.resume(OcrScanResult(rawText, parsed))
                 }
                 .addOnFailureListener { e ->
@@ -104,7 +106,7 @@ object CardOcrHelper {
                 }
         }
 
-    fun parseLinesToCard(lines: List<String>, fullRawText: String): BusinessCard {
+    fun parseLinesToCard(lines: List<String>, fullRawText: String, heights: Map<String, Int> = emptyMap()): BusinessCard {
         fun rx(p: String) = Regex(p, RegexOption.IGNORE_CASE)
         val tld = "(com|in|org|net|io|co|ai|dev|app|tech|biz|info)"
         val emailRx = rx("[a-z0-9._%+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+")
@@ -160,11 +162,11 @@ object CardOcrHelper {
             l != title && l != company && words.size in 1..4 &&
                 l.all { it.isLetter() || it in " .'-" } && words.all { it.first().isUpperCase() } &&
                 !titleRx.containsMatchIn(l) && !companyRx.containsMatchIn(l)
-        }.sortedByDescending { l ->
+        }.sortedWith(compareByDescending<String> { l ->
             // a name that matches the email address beats position or size
             (if (l.split(" ").any { it.length > 2 && local.contains(squash(it)) }) 4 else 0) +
                 (if (l.trim().contains(' ')) 2 else 0)
-        }
+        }.thenByDescending { heights[it] ?: 0 }) // then largest print
         val name = names.firstOrNull().orEmpty()
         val second = names.getOrNull(1)?.takeIf { it.contains(' ') && mobiles.size > 1 }.orEmpty()
         if (company.isBlank() && domain.isNotBlank()) company = domain.replaceFirstChar { it.uppercase() }

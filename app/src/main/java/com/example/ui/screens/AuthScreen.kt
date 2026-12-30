@@ -166,17 +166,16 @@ fun AuthScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .testTag("google_sign_in_button"),
-                shape = RoundedCornerShape(18.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.small,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
                     contentColor = com.example.ui.theme.DarkSurface
                 )
             ) {
                 if (isLoading) {
-                    CircularProgressIndicator(
+                    androidx.compose.material3.LoadingIndicator(
                         modifier = Modifier.size(24.dp),
-                        color = Color(0xFF022C22),
-                        strokeWidth = 2.5.dp
+                        color = Color(0xFF022C22)
                     )
                 } else {
                     Row(
@@ -231,7 +230,7 @@ fun AuthScreen(
                     .fillMaxWidth()
                     .height(52.dp)
                     .testTag("btn_continue_as_guest"),
-                shape = RoundedCornerShape(18.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.small,
                 border = androidx.compose.foundation.BorderStroke(1.dp, PastelLavender.copy(alpha = 0.5f)),
                 colors = ButtonDefaults.outlinedButtonColors(
                     contentColor = PastelLavender

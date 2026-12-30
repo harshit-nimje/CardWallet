@@ -1,7 +1,11 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.example.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.*
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -47,7 +51,14 @@ fun MyApplicationTheme(
         background = DarkBackground, onBackground = TextPrimary,
         surface = DarkBackground, onSurface = TextPrimary,
         surfaceVariant = DarkSurfaceVariant, onSurfaceVariant = TextSecondary,
-        outline = DarkBorder
+        outline = DarkBorder, outlineVariant = DarkDivider,
+        surfaceContainerLowest = DarkSurface, surfaceContainerLow = DarkSurface,
+        surfaceContainer = DarkSurface, surfaceContainerHigh = DarkSurfaceVariant,
+        surfaceContainerHighest = DarkSurfaceVariant, error = PastelRose
     )
-    MaterialTheme(colorScheme = scheme, typography = Typography, shapes = ExpressiveShapes, content = content)
+    // one place for press feedback: faint accent tint instead of white flashes
+    val press = RippleConfiguration(scheme.primary, RippleAlpha(pressedAlpha = 0.08f, focusedAlpha = 0.10f, draggedAlpha = 0.08f, hoveredAlpha = 0.04f))
+    MaterialExpressiveTheme(colorScheme = scheme, motionScheme = MotionScheme.expressive(), typography = Typography, shapes = ExpressiveShapes) {
+        CompositionLocalProvider(LocalRippleConfiguration provides press, content = content)
+    }
 }

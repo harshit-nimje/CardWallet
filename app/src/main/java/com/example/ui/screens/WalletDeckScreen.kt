@@ -88,14 +88,14 @@ fun WalletDeckScreen(viewModel: WalletViewModel, onCardClick: (BusinessCard) -> 
                     colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("ALL" to "All", "PHYSICAL" to "Paper", "VIRTUAL" to "Digital").forEach { (key, label) ->
-                        FilterChip(filter == key, { viewModel.setCardTypeFilter(key) }, { Text(label) }, Modifier.tactile(), shape = CircleShape)
+                        androidx.compose.material3.ToggleButton(filter == key, { viewModel.setCardTypeFilter(key) }, Modifier.tactile()) { Text(label) }
                     }
                 }
             }
         }
         if (cards.isEmpty()) item {
             Column(Modifier.fillMaxWidth().padding(top = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (state is CardsUiState.Loading) CircularProgressIndicator() else {
+                if (state is CardsUiState.Loading) androidx.compose.material3.LoadingIndicator() else {
                     Image(androidx.compose.ui.res.painterResource(com.example.R.drawable.ob_find), null, Modifier.size(180.dp))
                     Text(if (query.isBlank()) "Tap the camera to add someone" else "No match")
                 }

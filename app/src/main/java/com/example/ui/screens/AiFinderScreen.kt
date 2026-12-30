@@ -330,9 +330,8 @@ fun AiFinderScreen(
                                 .padding(vertical = 24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            CircularProgressIndicator(
+                            androidx.compose.material3.LoadingIndicator(
                                 color = PastelLavender,
-                                strokeWidth = 2.5.dp,
                                 modifier = Modifier.size(36.dp)
                             )
                             Spacer(modifier = Modifier.height(14.dp))
@@ -346,7 +345,7 @@ fun AiFinderScreen(
                     }
                     is AiFinderUiState.Error -> {
                         Surface(
-                            shape = RoundedCornerShape(24.dp),
+                            shape = com.example.ui.theme.ExpressiveShapes.medium,
                             color = DarkSurface,
                             border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE11D48)),
                             modifier = Modifier
@@ -365,7 +364,7 @@ fun AiFinderScreen(
                         val match = state.match
                         if (match.matchedCard != null) {
                             Surface(
-                                shape = RoundedCornerShape(28.dp),
+                                shape = com.example.ui.theme.ExpressiveShapes.large,
                                 color = Color(0xEE121218),
                                 border = androidx.compose.foundation.BorderStroke(1.dp, PastelLavender.copy(alpha = 0.6f)),
                                 modifier = Modifier
@@ -424,7 +423,7 @@ fun AiFinderScreen(
 
                                     // Why it matches
                                     Surface(
-                                        shape = RoundedCornerShape(24.dp),
+                                        shape = com.example.ui.theme.ExpressiveShapes.medium,
                                         color = DarkSurfaceVariant,
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
@@ -461,7 +460,7 @@ fun AiFinderScreen(
                                                     containerColor = PastelSand,
                                                     contentColor = com.example.ui.theme.DarkSurface
                                                 ),
-                                                shape = RoundedCornerShape(20.dp),
+                                                shape = com.example.ui.theme.ExpressiveShapes.medium,
                                                 modifier = Modifier.weight(1f)
                                             ) {
                                                 Icon(
@@ -477,7 +476,7 @@ fun AiFinderScreen(
                                                 onClick = {
                                                     GoogleContactsHelper.openWhatsApp(context, match.matchedCard.phone)
                                                 },
-                                                shape = RoundedCornerShape(20.dp),
+                                                shape = com.example.ui.theme.ExpressiveShapes.medium,
                                                 border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF25D366).copy(alpha = 0.6f)),
                                                 modifier = Modifier.weight(1f)
                                             ) {
@@ -496,7 +495,7 @@ fun AiFinderScreen(
                             }
                         } else {
                             Surface(
-                                shape = RoundedCornerShape(24.dp),
+                                shape = com.example.ui.theme.ExpressiveShapes.medium,
                                 color = DarkSurface,
                                 modifier = Modifier
                                     .fillMaxWidth()

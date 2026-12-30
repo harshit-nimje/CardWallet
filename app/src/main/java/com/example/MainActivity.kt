@@ -157,9 +157,11 @@ fun WalletMainFlow(
         androidx.activity.compose.BackHandler(currentScreen != WalletScreen.Deck) { currentScreen = WalletScreen.Deck }
         val tabs = listOf(WalletScreen.Deck, WalletScreen.AiFinder, WalletScreen.ContactsImport, WalletScreen.Settings)
         androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+        val fadeInSpec = androidx.compose.material3.MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        val fadeOutSpec = androidx.compose.material3.MaterialTheme.motionScheme.fastEffectsSpec<Float>()
         AnimatedContent(
             targetState = currentScreen,
-            transitionSpec = { fadeIn(androidx.compose.animation.core.tween(150)) togetherWith fadeOut(androidx.compose.animation.core.tween(90)) },
+            transitionSpec = { fadeIn(fadeInSpec) togetherWith fadeOut(fadeOutSpec) },
             label = "screen_transition"
         ) { screen ->
             androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().padding(bottom = if (screen in tabs.drop(1)) 96.dp else 0.dp)) {

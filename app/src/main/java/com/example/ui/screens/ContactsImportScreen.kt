@@ -250,7 +250,7 @@ fun ContactsImportScreen(
                 )
             },
             singleLine = true,
-            shape = RoundedCornerShape(14.dp),
+            shape = com.example.ui.theme.ExpressiveShapes.small,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = DarkSurface,
                 unfocusedContainerColor = DarkSurface,
@@ -271,7 +271,7 @@ fun ContactsImportScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp, vertical = 4.dp),
-                shape = RoundedCornerShape(14.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.small,
                 color = DarkSurface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
             ) {
@@ -307,12 +307,12 @@ fun ContactsImportScreen(
                         },
                         enabled = !isBatchImporting,
                         colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = com.example.ui.theme.DarkSurface),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.extraSmall,
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         modifier = Modifier.testTag("btn_import_all_business")
                     ) {
                         if (isBatchImporting) {
-                            CircularProgressIndicator(color = Color.White, modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                            androidx.compose.material3.LoadingIndicator(color = Color.White, modifier = Modifier.size(16.dp))
                         } else {
                             Text("Import All ($businessCount)", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
@@ -380,7 +380,7 @@ private fun ContactRowItem(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = com.example.ui.theme.ExpressiveShapes.small,
         color = DarkSurface,
         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
     ) {
@@ -466,7 +466,7 @@ private fun ContactRowItem(
 
             Button(
                 onClick = onImport,
-                shape = RoundedCornerShape(10.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.extraSmall,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
                     contentColor = com.example.ui.theme.DarkSurface

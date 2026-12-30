@@ -38,7 +38,7 @@ jobs:
       - name: Ensure Android SDK packages
         run: |
           need=""
-          [ -d "$ANDROID_HOME/platforms/android-36" ] || need="$need platforms;android-36"
+          [ -d "$ANDROID_HOME/platforms/android-37.1" ] || need="$need platforms;android-37.1"
           [ -d "$ANDROID_HOME/build-tools/36.0.0" ] || need="$need build-tools;36.0.0"
           if [ -n "$need" ]; then
             sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"

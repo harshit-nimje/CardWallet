@@ -152,7 +152,7 @@ fun CardDistanceEtaView(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = com.example.ui.theme.ExpressiveShapes.medium,
         color = DarkSurface,
         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
     ) {
@@ -197,7 +197,7 @@ fun CardDistanceEtaView(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(DarkSurfaceVariant, RoundedCornerShape(12.dp))
+                        .background(DarkSurfaceVariant, com.example.ui.theme.ExpressiveShapes.small)
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -228,7 +228,7 @@ fun CardDistanceEtaView(
                             containerColor = PastelMint,
                             contentColor = Color(0xFF0F172A)
                         ),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.extraSmall,
                         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                     ) {
                         Text("Enable", fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -240,10 +240,9 @@ fun CardDistanceEtaView(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
-                    CircularProgressIndicator(
+                    androidx.compose.material3.LoadingIndicator(
                         modifier = Modifier.size(18.dp),
-                        color = PastelPeach,
-                        strokeWidth = 2.dp
+                        color = PastelPeach
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
@@ -260,7 +259,7 @@ fun CardDistanceEtaView(
                     // Distance card
                     Surface(
                         modifier = Modifier.weight(1f),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.small,
                         color = DarkSurfaceVariant,
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
@@ -293,7 +292,7 @@ fun CardDistanceEtaView(
                     // Driving ETA
                     Surface(
                         modifier = Modifier.weight(1.2f),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = com.example.ui.theme.ExpressiveShapes.small,
                         color = DarkSurfaceVariant,
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
@@ -335,7 +334,7 @@ fun CardDistanceEtaView(
                 OutlinedButton(
                     onClick = { GoogleContactsHelper.openAddressInMaps(context, address) },
                     modifier = Modifier.fillMaxWidth().height(42.dp),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.small,
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelSand.copy(alpha = 0.5f))
                 ) {
                     Icon(
@@ -356,7 +355,7 @@ fun CardDistanceEtaView(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(DarkSurfaceVariant, RoundedCornerShape(12.dp))
+                        .background(DarkSurfaceVariant, com.example.ui.theme.ExpressiveShapes.small)
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween

@@ -300,7 +300,7 @@ fun ScanCardScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.medium,
                 color = if (cardMediumMode == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
                 border = androidx.compose.foundation.BorderStroke(1.dp, if (cardMediumMode == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
                 modifier = Modifier
@@ -331,7 +331,7 @@ fun ScanCardScreen(
             }
 
             Surface(
-                shape = RoundedCornerShape(20.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.medium,
                 color = if (cardMediumMode == 1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
                 border = androidx.compose.foundation.BorderStroke(1.dp, if (cardMediumMode == 1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
                 modifier = Modifier
@@ -445,7 +445,7 @@ fun ScanCardScreen(
                     fontWeight = FontWeight.SemiBold
                 )
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.small,
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier.clickable {
@@ -481,7 +481,7 @@ fun ScanCardScreen(
             if (cardMediumMode == 1) {
                 // VIRTUAL CARD & QR CODE IMPORTER CONTROLS
                 Surface(
-                    shape = RoundedCornerShape(28.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.large,
                     color = MaterialTheme.colorScheme.surface,
                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier.fillMaxWidth()
@@ -515,7 +515,7 @@ fun ScanCardScreen(
                             listOf("Live Camera QR", "Web URL / vCard", "Photo Gallery").forEachIndexed { idx, label ->
                                 val isSel = virtualScanMethod == idx
                                 Surface(
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = com.example.ui.theme.ExpressiveShapes.small,
                                     color = if (isSel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
                                     border = androidx.compose.foundation.BorderStroke(1.dp, if (isSel) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
                                     modifier = Modifier
@@ -563,7 +563,7 @@ fun ScanCardScreen(
                                 Button(
                                     onClick = { cameraPermissionLauncher.launch(Manifest.permission.CAMERA) },
                                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary),
-                                    shape = RoundedCornerShape(20.dp),
+                                    shape = com.example.ui.theme.ExpressiveShapes.medium,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Text("Grant Camera Permission for QR Scanning", fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -619,11 +619,11 @@ fun ScanCardScreen(
                                         containerColor = MaterialTheme.colorScheme.primary,
                                         contentColor = MaterialTheme.colorScheme.onPrimary
                                     ),
-                                    shape = RoundedCornerShape(20.dp),
+                                    shape = com.example.ui.theme.ExpressiveShapes.medium,
                                     modifier = Modifier.weight(1.3f).height(44.dp)
                                 ) {
                                     if (isOcrProcessing) {
-                                        CircularProgressIndicator(modifier = Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
+                                        androidx.compose.material3.LoadingIndicator(modifier = Modifier.size(18.dp), color = MaterialTheme.colorScheme.onPrimary)
                                     } else {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(imageVector = Icons.Rounded.Link, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -641,7 +641,7 @@ fun ScanCardScreen(
                                             virtualScanMethod = 0
                                         }
                                     },
-                                    shape = RoundedCornerShape(20.dp),
+                                    shape = com.example.ui.theme.ExpressiveShapes.medium,
                                     border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
                                     modifier = Modifier.weight(1f).height(44.dp)
                                 ) {
@@ -691,52 +691,13 @@ fun ScanCardScreen(
                 val currentBitmap = if (activeSideTab == 0) frontBitmap else backBitmap
 
                 if (inputMode == 0) {
-                    if (hasCameraPermission) {
-                        CameraViewfinder(
-                            isBackSide = activeSideTab == 1,
-                            isVertical = isVerticalFacing,
-                            onImageCaptured = { bitmap ->
-                                viewModel.processScanBitmap(cropToCard(bitmap, isVerticalFacing), isBack = activeSideTab == 1, isVertical = isVerticalFacing)
-                            }
-                        )
-                    } else {
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .aspectRatio(1.586f),
-                            shape = RoundedCornerShape(28.dp),
-                            color = DarkSurface,
-                            border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
-                        ) {
-                            Column(
-                                modifier = Modifier.fillMaxSize(),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.CameraAlt,
-                                    contentDescription = null,
-                                    tint = PastelMint,
-                                    modifier = Modifier.size(36.dp)
-                                )
-                                Spacer(modifier = Modifier.height(10.dp))
-                                Text(
-                                    text = "Camera access required",
-                                    color = Color.White,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Spacer(modifier = Modifier.height(10.dp))
-                                Button(
-                                    onClick = { cameraPermissionLauncher.launch(Manifest.permission.CAMERA) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = com.example.ui.theme.DarkSurface),
-                                    shape = RoundedCornerShape(20.dp)
-                                ) {
-                                    Text("Grant Camera Permission", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                }
-                            }
+                    CameraViewfinder(
+                        isBackSide = activeSideTab == 1,
+                        isVertical = isVerticalFacing,
+                        onImageCaptured = { bitmap ->
+                            viewModel.processScanBitmap(cropToCard(bitmap), isBack = activeSideTab == 1, isVertical = bitmap.height > bitmap.width)
                         }
-                    }
+                    )
                 } else if (currentBitmap != null) {
                     // Static Captured Preview with Edit / Rotate / Scale Controls
                     var previewScale by remember { mutableFloatStateOf(1f) }
@@ -753,7 +714,7 @@ fun ScanCardScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(if (isVerticalFacing) 0.63f else 1.586f),
-                            shape = RoundedCornerShape(28.dp),
+                            shape = com.example.ui.theme.ExpressiveShapes.large,
                             color = DarkSurface,
                             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                         ) {
@@ -771,11 +732,11 @@ fun ScanCardScreen(
                                             translationY = previewOffsetY
                                             rotationZ = straightenAngle
                                         }
-                                        .clip(RoundedCornerShape(28.dp))
+                                        .clip(com.example.ui.theme.ExpressiveShapes.large)
                                 )
 
                                 Surface(
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = com.example.ui.theme.ExpressiveShapes.small,
                                     color = Color.Black.copy(alpha = 0.75f),
                                     modifier = Modifier
                                         .align(Alignment.BottomEnd)
@@ -805,7 +766,7 @@ fun ScanCardScreen(
 
                         // Rectification & Alignment Toolbar
                         Surface(
-                            shape = RoundedCornerShape(24.dp),
+                            shape = com.example.ui.theme.ExpressiveShapes.medium,
                             color = DarkSurface,
                             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                             modifier = Modifier.fillMaxWidth()
@@ -828,7 +789,7 @@ fun ScanCardScreen(
                                                 isVerticalFacing = rotated.height > rotated.width
                                                 viewModel.processScanBitmap(rotated, isBack = activeSideTab == 1, isVertical = isVerticalFacing)
                                             },
-                                            shape = RoundedCornerShape(16.dp),
+                                            shape = com.example.ui.theme.ExpressiveShapes.small,
                                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                                             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                                         ) {
@@ -843,7 +804,7 @@ fun ScanCardScreen(
                                                 val updated = (draftCard ?: currentCard).copy(isVertical = isVerticalFacing)
                                                 viewModel.updateDraftCard(updated)
                                             },
-                                            shape = RoundedCornerShape(16.dp),
+                                            shape = com.example.ui.theme.ExpressiveShapes.small,
                                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                                             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                                         ) {
@@ -859,7 +820,7 @@ fun ScanCardScreen(
                                             )
                                             viewModel.updateDraftCard(updated)
                                         },
-                                        shape = RoundedCornerShape(16.dp),
+                                        shape = com.example.ui.theme.ExpressiveShapes.small,
                                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                                     ) {
@@ -926,7 +887,7 @@ fun ScanCardScreen(
                                         containerColor = PastelMint,
                                         contentColor = com.example.ui.theme.DarkSurface
                                     ),
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = com.example.ui.theme.ExpressiveShapes.small,
                                     modifier = Modifier.fillMaxWidth().height(38.dp)
                                 ) {
                                     Icon(imageVector = Icons.Rounded.Crop, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -947,10 +908,9 @@ fun ScanCardScreen(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    CircularProgressIndicator(
+                    androidx.compose.material3.LoadingIndicator(
                         color = PastelMint,
-                        modifier = Modifier.size(16.dp),
-                        strokeWidth = 2.dp
+                        modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
@@ -962,7 +922,7 @@ fun ScanCardScreen(
                 }
             } else if (ocrEngineStatus != "Ready") {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.extraSmall,
                     color = DarkSurface,
                     border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                     modifier = Modifier.fillMaxWidth()
@@ -1011,7 +971,7 @@ fun ScanCardScreen(
             // Extracted Fields (Clean, no bloat)
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(28.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.large,
                 color = DarkSurface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
             ) {
@@ -1043,7 +1003,7 @@ fun ScanCardScreen(
                                 fontWeight = FontWeight.SemiBold
                             )
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = com.example.ui.theme.ExpressiveShapes.small,
                                 color = PastelSand.copy(alpha = 0.2f),
                                 border = androidx.compose.foundation.BorderStroke(1.dp, PastelSand),
                                 modifier = Modifier.clickable {
@@ -1059,7 +1019,7 @@ fun ScanCardScreen(
                                 )
                             }
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = com.example.ui.theme.ExpressiveShapes.small,
                                 color = DarkSurfaceVariant,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                                 modifier = Modifier.clickable {
@@ -1102,7 +1062,7 @@ fun ScanCardScreen(
                         items(categories) { cat ->
                             val isSel = currentCard.category.equals(cat, ignoreCase = true)
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = com.example.ui.theme.ExpressiveShapes.small,
                                 color = if (isSel) MaterialTheme.colorScheme.primary else DarkSurfaceVariant,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, if (isSel) MaterialTheme.colorScheme.primary else DarkBorder),
                                 modifier = Modifier.clickable {
@@ -1206,7 +1166,7 @@ fun ScanCardScreen(
                         )
                         if (currentCard.address.isNotBlank()) {
                             Surface(
-                                shape = RoundedCornerShape(20.dp),
+                                shape = com.example.ui.theme.ExpressiveShapes.medium,
                                 color = DarkSurfaceVariant,
                                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                                 modifier = Modifier
@@ -1262,7 +1222,7 @@ fun ScanCardScreen(
                     .fillMaxWidth()
                     .height(52.dp)
                     .testTag("btn_save_scanned_card"),
-                shape = RoundedCornerShape(24.dp),
+                shape = com.example.ui.theme.ExpressiveShapes.medium,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
                     contentColor = com.example.ui.theme.DarkSurface
@@ -1338,180 +1298,36 @@ private fun CameraViewfinder(
     onImageCaptured: (Bitmap) -> Unit
 ) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
-
-    var cameraControl by remember { mutableStateOf<androidx.camera.core.CameraControl?>(null) }
-    var zoomRatio by remember { mutableStateOf(1.0f) }
-    var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
-    var isCapturing by remember { mutableStateOf(false) }
-
-    val cameraExecutor = remember { Executors.newSingleThreadExecutor() }
-    DisposableEffect(Unit) {
-        onDispose {
-            cameraExecutor.shutdown()
+    fun fail() = Toast.makeText(context, "Scanner unavailable. Use gallery import.", Toast.LENGTH_LONG).show()
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        if (result.resultCode != android.app.Activity.RESULT_OK) return@rememberLauncherForActivityResult
+        val uri = com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
+            .fromActivityResultIntent(result.data)?.pages?.firstOrNull()?.imageUri ?: return@rememberLauncherForActivityResult
+        try {
+            val bitmap = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
+            if (bitmap != null) onImageCaptured(bitmap) else fail()
+        } catch (e: Exception) {
+            fail()
         }
     }
-
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(if (isVertical) 0.63f else 1.586f),
-        shape = RoundedCornerShape(28.dp),
-        color = Color.Black,
-        border = androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline)
+    Button(
+        onClick = {
+            val activity = context as? android.app.Activity ?: return@Button
+            val options = com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.Builder()
+                .setPageLimit(1)
+                .setGalleryImportAllowed(true)
+                .setResultFormats(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
+                .setScannerMode(com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions.SCANNER_MODE_FULL)
+                .build()
+            com.google.mlkit.vision.documentscanner.GmsDocumentScanning.getClient(options)
+                .getStartScanIntent(activity)
+                .addOnSuccessListener { launcher.launch(androidx.activity.result.IntentSenderRequest.Builder(it).build()) }
+                .addOnFailureListener { fail() }
+        },
+        modifier = Modifier.fillMaxWidth().aspectRatio(1.586f),
+        shape = MaterialTheme.shapes.large
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            AndroidView(
-                factory = { ctx ->
-                    val previewView = PreviewView(ctx).apply {
-                        scaleType = PreviewView.ScaleType.FILL_CENTER
-                    }
-                    val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
-                    cameraProviderFuture.addListener({
-                        val cameraProvider = cameraProviderFuture.get()
-                        val preview = Preview.Builder().build().also {
-                            it.surfaceProvider = previewView.surfaceProvider
-                        }
-                        val capture = ImageCapture.Builder()
-                            .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-                            .build()
-                        imageCapture = capture
-
-                        try {
-                            cameraProvider.unbindAll()
-                            val camera = cameraProvider.bindToLifecycle(
-                                lifecycleOwner,
-                                CameraSelector.DEFAULT_BACK_CAMERA,
-                                preview,
-                                capture
-                            )
-                            cameraControl = camera.cameraControl
-                        } catch (e: Exception) {
-                            // Camera bind fallback
-                        }
-                    }, ContextCompat.getMainExecutor(ctx))
-                    previewView
-                },
-                modifier = Modifier.fillMaxSize()
-            )
-
-            // Viewfinder Guide Frame
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(14.dp)
-                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
-            )
-
-            // Zoom Ratio Toggle Chips (1x / 1.5x / 2x / 3x)
-            Row(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(10.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                listOf(1.0f to "1x", 1.5f to "1.5x", 2.0f to "2x", 3.0f to "3x").forEach { (ratio, label) ->
-                    val isSel = zoomRatio == ratio
-                    Surface(
-                        shape = CircleShape,
-                        color = if (isSel) MaterialTheme.colorScheme.primary else Color.Black.copy(alpha = 0.65f),
-                        modifier = Modifier
-                            .size(34.dp)
-                            .clickable {
-                                zoomRatio = ratio
-                                cameraControl?.setZoomRatio(ratio)
-                            }
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = label,
-                                color = if (isSel) MaterialTheme.colorScheme.onPrimary else Color.White,
-                                fontSize = 9.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Shutter Button
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(12.dp)
-                    .size(54.dp)
-                    .clickable(enabled = !isCapturing) {
-                        val capture = imageCapture ?: return@clickable
-                        isCapturing = true
-                        capture.takePicture(
-                            cameraExecutor,
-                            object : ImageCapture.OnImageCapturedCallback() {
-                                override fun onCaptureSuccess(imageProxy: ImageProxy) {
-                                    val rotation = imageProxy.imageInfo.rotationDegrees
-                                    val bitmap = imageProxy.toBitmap()
-                                    imageProxy.close()
-
-                                    val rotatedBitmap = if (rotation != 0) {
-                                        val matrix = Matrix().apply { postRotate(rotation.toFloat()) }
-                                        Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
-                                    } else {
-                                        bitmap
-                                    }
-
-                                    ContextCompat.getMainExecutor(context).execute {
-                                        isCapturing = false
-                                        onImageCaptured(rotatedBitmap)
-                                    }
-                                }
-
-                                override fun onError(exception: ImageCaptureException) {
-                                    ContextCompat.getMainExecutor(context).execute {
-                                        isCapturing = false
-                                        Toast.makeText(context, "Capture error", Toast.LENGTH_SHORT).show()
-                                    }
-                                }
-                            }
-                        )
-                    }
-                    .testTag("btn_camera_shutter")
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    if (isCapturing) {
-                        CircularProgressIndicator(
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(22.dp),
-                            strokeWidth = 2.dp
-                        )
-                    } else {
-                        Icon(
-                            imageVector = Icons.Rounded.Camera,
-                            contentDescription = "Capture",
-                            tint = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(26.dp)
-                        )
-                    }
-                }
-            }
-
-            // Top side label
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = Color.Black.copy(alpha = 0.65f),
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(top = 10.dp, start = 10.dp)
-            ) {
-                Text(
-                    text = if (isBackSide) "Scan Back" else "Scan Front",
-                    color = Color.White,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                )
-            }
-        }
+        Text(if (isBackSide) "Scan back" else "Scan front", style = MaterialTheme.typography.titleLarge)
     }
 }
 
@@ -1524,7 +1340,7 @@ private fun ScanModeChip(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = com.example.ui.theme.ExpressiveShapes.medium,
         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
@@ -1583,7 +1399,7 @@ private fun QrCameraViewfinder(
         modifier = Modifier
             .fillMaxWidth()
             .aspectRatio(1.586f),
-        shape = RoundedCornerShape(28.dp),
+        shape = com.example.ui.theme.ExpressiveShapes.large,
         color = Color.Black,
         border = androidx.compose.foundation.BorderStroke(1.5.dp, DarkBorder)
     ) {
@@ -1651,7 +1467,7 @@ private fun QrCameraViewfinder(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(28.dp)
-                    .border(1.5.dp, PastelLavender.copy(alpha = 0.8f), RoundedCornerShape(24.dp)),
+                    .border(1.5.dp, PastelLavender.copy(alpha = 0.8f), com.example.ui.theme.ExpressiveShapes.medium),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -1669,9 +1485,10 @@ private fun QrCameraViewfinder(
 }
 
 /** Trim a camera frame to the on-screen card guide's shape (centred). */
-private fun cropToCard(src: Bitmap, vertical: Boolean): Bitmap {
-    val ratio = if (vertical) 0.63f else 1.586f
-    val w = minOf(src.width, (src.height * ratio).toInt())
-    val h = minOf(src.height, (w / ratio).toInt())
-    return Bitmap.createBitmap(src, (src.width - w) / 2, (src.height - h) / 2, w, h)
+
+// Scanner already crops and fixes perspective; only snap near-card shapes to the exact ratio.
+private fun cropToCard(src: Bitmap): Bitmap {
+    val ratio = if (src.height > src.width) 0.63f else 1.586f
+    if (kotlin.math.abs(src.width.toFloat() / src.height / ratio - 1f) > 0.12f) return src
+    return Bitmap.createScaledBitmap(src, src.width, (src.width / ratio).toInt(), true)
 }

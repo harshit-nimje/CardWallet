@@ -163,7 +163,7 @@ fun SettingsScreen(
             ) {
                 // User Profile & Sync Card
                 Surface(
-                    shape = RoundedCornerShape(28.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.large,
                     color = DarkSurface,
                     border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                     modifier = Modifier.fillMaxWidth()
@@ -266,7 +266,7 @@ fun SettingsScreen(
                         palettes.forEach { (key, name, color) ->
                             val isSelected = selectedPaletteTheme == key
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = com.example.ui.theme.ExpressiveShapes.small,
                                 color = if (isSelected) color.copy(alpha = 0.2f) else DarkSurfaceVariant,
                                 border = androidx.compose.foundation.BorderStroke(
                                     if (isSelected) 1.5.dp else 1.dp,
@@ -397,7 +397,7 @@ fun SettingsScreen(
 
                 // Log Out / Exit Guest Session Button
                 Surface(
-                    shape = RoundedCornerShape(24.dp),
+                    shape = com.example.ui.theme.ExpressiveShapes.medium,
                     color = DarkSurface,
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelRose.copy(alpha = 0.3f)),
                     modifier = Modifier
@@ -459,7 +459,7 @@ fun SettingsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(160.dp),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = com.example.ui.theme.ExpressiveShapes.small,
                             color = DarkSurfaceVariant,
                             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                         ) {
@@ -491,7 +491,7 @@ fun SettingsScreen(
                                 containerColor = PastelMint,
                                 contentColor = com.example.ui.theme.DarkSurface
                             ),
-                            shape = RoundedCornerShape(16.dp)
+                            shape = com.example.ui.theme.ExpressiveShapes.small
                         ) {
                             Text("Copy JSON", fontWeight = FontWeight.Bold)
                         }
@@ -509,7 +509,7 @@ fun SettingsScreen(
                                 containerColor = PastelLavender,
                                 contentColor = com.example.ui.theme.DarkSurface
                             ),
-                            shape = RoundedCornerShape(16.dp)
+                            shape = com.example.ui.theme.ExpressiveShapes.small
                         ) {
                             Text("Share", fontWeight = FontWeight.Bold)
                         }
@@ -521,7 +521,7 @@ fun SettingsScreen(
                     }
                 },
                 containerColor = DarkSurface,
-                shape = RoundedCornerShape(24.dp)
+                shape = com.example.ui.theme.ExpressiveShapes.medium
             )
         }
 
@@ -551,7 +551,7 @@ fun SettingsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(140.dp),
-                            shape = RoundedCornerShape(16.dp),
+                            shape = com.example.ui.theme.ExpressiveShapes.small,
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = TextPrimary,
                                 unfocusedTextColor = TextPrimary,
@@ -581,7 +581,7 @@ fun SettingsScreen(
                             containerColor = PastelMint,
                             contentColor = com.example.ui.theme.DarkSurface
                         ),
-                        shape = RoundedCornerShape(16.dp)
+                        shape = com.example.ui.theme.ExpressiveShapes.small
                     ) {
                         Text("Import Cards", fontWeight = FontWeight.Bold)
                     }
@@ -592,7 +592,7 @@ fun SettingsScreen(
                     }
                 },
                 containerColor = DarkSurface,
-                shape = RoundedCornerShape(24.dp)
+                shape = com.example.ui.theme.ExpressiveShapes.medium
             )
         }
 
@@ -629,7 +629,7 @@ fun SettingsScreen(
                             containerColor = PastelRose,
                             contentColor = TextPrimary
                         ),
-                        shape = RoundedCornerShape(16.dp)
+                        shape = com.example.ui.theme.ExpressiveShapes.small
                     ) {
                         Text(if (isGuest) "Exit Session" else "Log Out", fontWeight = FontWeight.Bold)
                     }
@@ -640,7 +640,7 @@ fun SettingsScreen(
                     }
                 },
                 containerColor = DarkSurface,
-                shape = RoundedCornerShape(24.dp)
+                shape = com.example.ui.theme.ExpressiveShapes.medium
             )
         }
     }
@@ -661,7 +661,7 @@ private fun SettingsSection(
             modifier = Modifier.padding(start = 4.dp)
         )
         Surface(
-            shape = RoundedCornerShape(28.dp),
+            shape = com.example.ui.theme.ExpressiveShapes.large,
             color = DarkSurface,
             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
             modifier = Modifier.fillMaxWidth()
@@ -740,7 +740,7 @@ private fun SettingsActionRow(
         }
         Spacer(modifier = Modifier.width(8.dp))
         Surface(
-            shape = RoundedCornerShape(8.dp),
+            shape = com.example.ui.theme.ExpressiveShapes.extraSmall,
             color = MaterialTheme.colorScheme.surfaceVariant,
             border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
         ) {

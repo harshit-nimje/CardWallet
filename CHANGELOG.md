@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 — 2026-12-30
+
+### Material 3 Expressive
+- Compose BOM 2026.11.01 with MaterialExpressiveTheme: expressive motion, shapes and a soft press ripple.
+- Scan uses the ML Kit document scanner (auto edge detection, crop and rotate) instead of the in-app camera.
+- Expressive loading indicators and shape tokens across the screens.
+- compileSdk 37.1, opt-in to the Material 3 Expressive API.
+
 ## 2.2.0 — 2026-12-30
 
 ### Latest

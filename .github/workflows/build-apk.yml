@@ -61,6 +61,15 @@ jobs:
           echo "STORE_PASSWORD=${STORE_PASSWORD:-android}" >> "$GITHUB_ENV"
           echo "KEY_PASSWORD=${KEY_PASSWORD:-android}" >> "$GITHUB_ENV"
 
+      - name: Verify signing key
+        run: |
+          if ! keytool -list -keystore my-upload-key.jks -storepass "$STORE_PASSWORD" -alias upload > /dev/null 2>&1; then
+            echo "::error::The keystore does not open with STORE_PASSWORD / alias upload. Re-set STORE_PASSWORD and KEY_PASSWORD to the exact password used to create the .jks (same value for both), and KEYSTORE_BASE64 from that same file."
+            exit 1
+          fi
+          echo "Signing key OK:"
+          keytool -list -keystore my-upload-key.jks -storepass "$STORE_PASSWORD" -alias upload | grep -iE "alias|SHA"
+
       - name: Build release APK
         run: |
           chmod +x gradlew

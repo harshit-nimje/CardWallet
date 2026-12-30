@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 — 2026-12-30
+
+### Latest
+- Dark mode: follows the system, with a toggle on the home screen.
+- Offline card reader rewritten: repairs split links, matches names to emails, picks a category.
+- Card orientation follows your toggle; camera photos are cropped to the card guide.
+- Faster page switches, shorter AI wait (12 s), no duplicate cards from double taps.
+
 ## 2.1.0 — 2026-12-30
 
 ### Redesign

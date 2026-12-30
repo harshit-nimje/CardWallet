@@ -66,6 +66,10 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = androidx.activity.SystemBarStyle.light(0, 0)
         )
 
+        getSharedPreferences("cardwallet_prefs", MODE_PRIVATE).let {
+            if (it.contains("dark")) com.example.ui.theme.darkOverride = it.getBoolean("dark", false)
+        }
+
         setContent {
             AppRoot()
         }
@@ -155,15 +159,10 @@ fun WalletMainFlow(
         androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         AnimatedContent(
             targetState = currentScreen,
-            transitionSpec = {
-                val dir = if (targetState == WalletScreen.Deck) -1 else 1
-                val spring = androidx.compose.animation.core.spring<androidx.compose.ui.unit.IntOffset>(0.75f, 380f)
-                (androidx.compose.animation.slideInHorizontally(spring) { dir * it / 5 } + fadeIn()) togetherWith
-                    (androidx.compose.animation.slideOutHorizontally(spring) { -dir * it / 5 } + fadeOut())
-            },
-            label = "screen_transition",
-            modifier = Modifier.padding(bottom = if (currentScreen in tabs.drop(1)) 96.dp else 0.dp)
+            transitionSpec = { fadeIn(androidx.compose.animation.core.tween(150)) togetherWith fadeOut(androidx.compose.animation.core.tween(90)) },
+            label = "screen_transition"
         ) { screen ->
+            androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().padding(bottom = if (screen in tabs.drop(1)) 96.dp else 0.dp)) {
             when (screen) {
                 is WalletScreen.Deck -> {
                     WalletDeckScreen(viewModel) { card -> currentScreen = WalletScreen.Detail(card) }
@@ -211,6 +210,7 @@ fun WalletMainFlow(
                     )
                 }
             }
+        }
         }
         androidx.compose.animation.AnimatedVisibility(
             currentScreen in tabs, Modifier.align(androidx.compose.ui.Alignment.BottomCenter),

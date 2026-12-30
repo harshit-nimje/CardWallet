@@ -381,6 +381,8 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
         return null
     }
 
+    private var saving = false
+
     fun saveDraftCard(card: BusinessCard, force: Boolean = false, onSuccess: () -> Unit) {
         if (!force && card.id.isBlank()) {
             val duplicate = checkDuplicate(card)
@@ -400,6 +402,8 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
             listOf("obsidian_gold", "electric_purple", "sunset_blaze", "deep_stealth", "emerald_matrix", "peach_sunset").random()
         }
         val cardWithColor = card.copy(cardColor = colorToUse)
+        if (saving) return
+        saving = true
 
         viewModelScope.launch {
             try {
@@ -413,6 +417,8 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
                 onSuccess()
             } catch (e: Exception) {
                 Log.e("WalletVM", "Failed to save draft card", e)
+            } finally {
+                saving = false
             }
         }
     }
@@ -484,13 +490,13 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     // OCR Scanning with Gemini Flash-Lite & ML Kit fallback
-    fun processScanBitmap(bitmap: Bitmap, isBack: Boolean) {
+    fun processScanBitmap(bitmap: Bitmap, isBack: Boolean, isVertical: Boolean = false) {
         viewModelScope.launch {
             _isOcrProcessing.value = true
             _ocrEngineStatus.value = "Analyzing with Gemini Flash-Lite..."
             try {
-                val imageUri = CardOcrHelper.saveBitmapToStorage(
-                    context = getApplication(),
+                val imageUri = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { CardOcrHelper.saveBitmapToStorage(
+                    context = getApplication() },
                     bitmap = bitmap,
                     prefix = if (isBack) "card_back" else "card_front"
                 )
@@ -512,7 +518,6 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
                     rawOcrHint = rawDetectedText
                 )
 
-                val isVertical = bitmap.height > bitmap.width
                 val effectiveCard = if (aiExtractedCard != null && (aiExtractedCard.name.isNotBlank() || aiExtractedCard.company.isNotBlank())) {
                     _ocrEngineStatus.value = "Extracted with Gemini 3.5 Flash-Lite"
                     aiExtractedCard.copy(isVertical = isVertical)

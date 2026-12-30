@@ -105,197 +105,89 @@ object CardOcrHelper {
         }
 
     fun parseLinesToCard(lines: List<String>, fullRawText: String): BusinessCard {
+        fun rx(p: String) = Regex(p, RegexOption.IGNORE_CASE)
+        val tld = "(com|in|org|net|io|co|ai|dev|app|tech|biz|info)"
+        val emailRx = rx("[a-z0-9._%+-]+@[a-z0-9-]+(\\.[a-z0-9-]+)+")
+        val urlRx = rx("(https?://)?(www\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)*\\.$tld\\b(/\\S*)?")
+        val linkLine = rx("@|www|https?:|\\.\\s?$tld\\b")
+        val phoneRx = Regex("\\+?\\(?\\d[\\d\\s().-]{6,}\\d")
+        val addressRx = rx("\\b(road|rd|street|st|lane|nagar|floor|estate|marg|sector|plot|shop|office no|near|opp|bldg|building|tower|complex|suite|ave|blvd|mumbai|thane|pune|delhi|bengaluru|bangalore|chennai|hyderabad|kolkata)\\b|\\b\\d{3}\\s?\\d{3}\\b")
+        val titleRx = rx("\\b(ceo|cto|cfo|coo|founder|president|vp|director|head|manager|lead|engineer|designer|architect|partner|consultant|developer|proprietor|owner|executive|officer|analyst|advocate|doctor|professor)\\b")
+        val companyRx = rx("\\b(pvt|ltd|llp|llc|inc|corp|company|technologies|solutions|industries|enterprises|labs|studios?|group|associates|ventures|systems|services|traders|agency|clinic|hospital)\\b")
+
         var email = ""
-        var telephone = ""
-        val mobileNumbers = mutableListOf<String>()
         var website = ""
-        val foundNames = mutableListOf<String>()
-        var company = ""
-        var title = ""
-        var address = ""
+        var landline = ""
+        val mobiles = mutableListOf<String>()
+        val rest = mutableListOf<String>()
+        val address = mutableListOf<String>()
 
-        // Extract email, telephone, and mobile numbers
-        val landlineStdPattern = Pattern.compile("(?:(?:\\+?\\d{1,3}[-.\\s]?)?\\(?0\\d{2,4}\\)?[-.\\s]?\\d{6,8}|\\b0\\d{2,4}[-.\\s]?\\d{6,8}\\b)")
-        val generalNumberPattern = Pattern.compile("(?:\\+?\\d{1,3}[-.\\s]?)?\\(?\\d{3,5}\\)?[-.\\s]?\\d{3,5}[-.\\s]?\\d{3,5}")
-
-        for (line in lines) {
-            val trimmed = line.trim()
-            val lower = trimmed.lowercase()
-
-            // Email
-            val emailMatcher = emailPattern.matcher(line)
-            if (email.isBlank() && emailMatcher.find()) {
-                email = emailMatcher.group().trim()
+        for (raw in lines.map { it.trim() }.filter { it.isNotBlank() }) {
+            if (linkLine.containsMatchIn(raw)) {
+                // OCR often splits links ("john @ acme . com"): close gaps around punctuation first
+                var t = raw.replace(Regex("\\s*([@./])\\s*"), "$1")
+                emailRx.find(t)?.let { if (email.isBlank()) email = it.value.lowercase() }
+                t = emailRx.replace(t, " ")
+                urlRx.find(t)?.let { if (website.isBlank()) website = it.value.lowercase() }
+                if (emailRx.containsMatchIn(raw.replace(" ", "")) || urlRx.containsMatchIn(t)) continue
             }
-
-            // Telephone / Landline (starts with 0 and has 8..12 digits, or has landline keywords)
-            val digitsOnly = trimmed.replace("[^0-9]".toRegex(), "")
-            val isLandlineKeyword = lower.contains("tel") || lower.contains("phone:") || lower.contains("landline") ||
-                    lower.contains("fax") || lower.contains("off.") || lower.contains("office")
-            val isLandline = (digitsOnly.startsWith("0") && digitsOnly.length in 8..12) ||
-                    (isLandlineKeyword && digitsOnly.length in 6..12)
-
-            if (telephone.isBlank() && isLandline) {
-                telephone = trimmed
-                continue
-            }
-
-            // Mobile numbers (9 to 13 digits, e.g. 98203 31 715 or 93222 559098 or +91...)
-            if (digitsOnly.length in 9..13 && !digitsOnly.startsWith("0") && trimmed.length <= 25) {
-                if (!mobileNumbers.contains(trimmed)) {
-                    mobileNumbers.add(trimmed)
+            if (addressRx.containsMatchIn(raw)) { address += raw; continue }
+            val numbers = phoneRx.findAll(raw).map { it.value.trim() }
+                .filter { n -> n.count { it.isDigit() } in 8..13 }.toList()
+            if (numbers.isNotEmpty()) {
+                if (!rx("\\bfax\\b").containsMatchIn(raw)) numbers.forEach { n ->
+                    if (n.startsWith("0") || rx("\\b(tel|off|office|landline)\\b").containsMatchIn(raw)) {
+                        if (landline.isBlank()) landline = n
+                    } else if (n !in mobiles) mobiles += n
                 }
-            }
-        }
-
-        // Extract website (strictly excluding email domain like gmail.com and email lines)
-        for (line in lines) {
-            if (line.contains("@")) continue
-            val lower = line.lowercase()
-            if (lower.contains("www.") || lower.contains("http://") || lower.contains("https://") ||
-                (lower.contains(".com") || lower.contains(".in") || lower.contains(".org") || lower.contains(".io") || lower.contains(".net")) &&
-                !lower.contains("gmail") && !lower.contains("yahoo") && !lower.contains("hotmail") && !lower.contains("outlook")
-            ) {
-                val cleanUrl = line.replace("(?i)web\\.?\\s*:?".toRegex(), "")
-                    .replace("(?i)website\\.?\\s*:?".toRegex(), "")
-                    .replace("(?i)url\\.?\\s*:?".toRegex(), "")
-                    .trim()
-                if (website.isBlank() && cleanUrl.length > 4) {
-                    website = cleanUrl
-                }
-            }
-        }
-
-        val primaryPhone = mobileNumbers.getOrNull(0) ?: ""
-        val secondaryPhone = mobileNumbers.getOrNull(1) ?: ""
-
-        // Remaining lines for name, title, company, address
-        val contentLines = lines.filter { line ->
-            (email.isBlank() || !line.contains(email)) &&
-            (primaryPhone.isBlank() || !line.contains(primaryPhone)) &&
-            (secondaryPhone.isBlank() || !line.contains(secondaryPhone)) &&
-            (telephone.isBlank() || !line.contains(telephone)) &&
-            (website.isBlank() || !line.contains(website)) &&
-            !line.startsWith("http", ignoreCase = true) &&
-            !line.startsWith("www.", ignoreCase = true) &&
-            !line.startsWith("web", ignoreCase = true) &&
-            !line.contains("@")
-        }
-
-        for (line in contentLines) {
-            val lower = line.lowercase()
-            val trimmed = line.trim()
-
-            // Check address (contains estate, road, street, city, pin/zip code)
-            if (address.isBlank() && (
-                lower.contains("estate") || lower.contains("charkop") || lower.contains("road") ||
-                lower.contains("mumbai") || lower.contains("street") || lower.contains("st.") ||
-                lower.contains("ave") || lower.contains("suite") || lower.contains("blvd") ||
-                lower.contains("floor") || lower.contains("way") || lower.contains("ind.") ||
-                lower.contains("co-op") || lower.contains("lane") || lower.contains("pune") ||
-                lower.contains("delhi") || lower.contains("san jose") || lower.contains("ca ")
-            )) {
-                address = trimmed
                 continue
             }
-
-            // Check title
-            if (title.isBlank() && titleKeywords.any { lower.contains(it) }) {
-                title = trimmed
-                continue
-            }
-
-            // Check company (must not be a URL, website or slogan)
-            if (company.isBlank() && (
-                companyKeywords.any { lower.contains(it) } ||
-                lower.contains("laser tech") || lower.contains("systems") ||
-                lower.contains("solutions") || lower.contains("technologies") ||
-                lower.contains("industries")
-            ) && !lower.startsWith("web") && !lower.contains("www.")
-            ) {
-                company = trimmed
-                continue
-            }
-
-            // Check person name (human name: 2-3 words, Title Case for every word, only letters, no digits/slogans/prepositions)
-            val words = trimmed.split("\\s+".toRegex()).filter { it.isNotBlank() }
-            val hasPrepositions = lower.contains(" in ") || lower.contains(" on ") || lower.contains(" of ") ||
-                    lower.contains(" all ") || lower.contains(" kinds ") || lower.contains(" for ") || lower.contains("&")
-            val isSlogan = lower.contains("marking") || lower.contains("cutting") || lower.contains("cuting") ||
-                    lower.contains("everything") || lower.contains("quality") || lower.contains("service") ||
-                    lower.contains("metals") || hasPrepositions
-
-            val isProperPersonName = words.size in 2..3 &&
-                    words.all { w -> w.length >= 2 && w[0].isUpperCase() && w.all { c -> c.isLetter() || c == '.' } } &&
-                    !isSlogan
-
-            if (isProperPersonName && !foundNames.contains(trimmed)) {
-                foundNames.add(trimmed)
-            }
+            rest += raw
         }
 
-        // Assign primary and secondary names
-        var name = foundNames.getOrNull(0) ?: ""
-        var secondaryName = if (foundNames.size > 1) foundNames[1] else ""
+        fun squash(v: String) = v.lowercase().filter { it.isLetterOrDigit() }
+        val free = setOf("gmail", "yahoo", "hotmail", "outlook", "rediffmail", "icloud")
+        val domain = (if (website.isNotBlank()) website.substringAfter("//").removePrefix("www.") else email.substringAfter("@", ""))
+            .substringBefore(".").takeIf { it !in free }.orEmpty()
 
-        // Secondary fallback for company & name
-        if (company.isBlank()) {
-            val potentialCompany = contentLines.firstOrNull { line ->
-                val l = line.lowercase()
-                !l.contains("marking") && !l.contains("cutting") && !l.contains("everything") &&
-                line.length in 5..40
-            }
-            if (potentialCompany != null) company = potentialCompany
+        val title = rest.firstOrNull { titleRx.containsMatchIn(it) }.orEmpty()
+        var company = rest.firstOrNull { companyRx.containsMatchIn(it) && it != title }
+            ?: rest.firstOrNull { domain.length > 2 && squash(it).length > 2 && (squash(it).contains(domain) || domain.contains(squash(it))) }
+            ?: ""
+        val local = squash(email.substringBefore("@", ""))
+        val names = rest.filter { l ->
+            val words = l.split(Regex("\\s+"))
+            l != title && l != company && words.size in 1..4 &&
+                l.all { it.isLetter() || it in " .'-" } && words.all { it.first().isUpperCase() } &&
+                !titleRx.containsMatchIn(l) && !companyRx.containsMatchIn(l)
+        }.sortedByDescending { l ->
+            // a name that matches the email address beats position or size
+            (if (l.split(" ").any { it.length > 2 && local.contains(squash(it)) }) 4 else 0) +
+                (if (l.trim().contains(' ')) 2 else 0)
         }
+        val name = names.firstOrNull().orEmpty()
+        val second = names.getOrNull(1)?.takeIf { it.contains(' ') && mobiles.size > 1 }.orEmpty()
+        if (company.isBlank() && domain.isNotBlank()) company = domain.replaceFirstChar { it.uppercase() }
 
-        // Fallback name if empty
-        if (name.isBlank() && contentLines.isNotEmpty()) {
-            name = contentLines.firstOrNull { it != company && it != address } ?: contentLines.first()
-        }
-
-        // Mobile numbers
-        val secondaryPhonePerson = if (secondaryName.isNotBlank() && secondaryPhone.isNotBlank()) secondaryPhone else ""
-
-        // Auto-assign fintech card color based on category
-        val category = when {
-            company.contains("Capital", ignoreCase = true) || company.contains("Finance", ignoreCase = true) -> "Finance"
-            company.contains("Design", ignoreCase = true) || title.contains("Design", ignoreCase = true) -> "Design"
-            company.contains("Legal", ignoreCase = true) || title.contains("Partner", ignoreCase = true) -> "Legal"
-            company.contains("Health", ignoreCase = true) || company.contains("Bio", ignoreCase = true) -> "Healthcare"
-            company.contains("Tech", ignoreCase = true) || title.contains("Engineer", ignoreCase = true) -> "Technology"
-            else -> "Misc"
-        }
-
-        val cardColor = when (category) {
-            "Finance" -> "obsidian_gold"
-            "Design" -> "electric_purple"
-            "Legal" -> "sunset_blaze"
-            "Healthcare" -> "emerald_matrix"
-            else -> "deep_stealth"
-        }
+        val about = "$company $title ${rest.joinToString(" ")}"
+        val category = listOf(
+            "Healthcare" to "clinic|hospital|doctor|dental|pharma|health|medical",
+            "Legal" to "advocate|legal|law|attorney|notary",
+            "Finance" to "finance|capital|bank|insurance|invest|accountant|wealth",
+            "Design" to "design|studio|creative|architect|interior|photograph",
+            "Manufacturing" to "industries|manufactur|laser|engineering works|fabricat|steel|metal",
+            "Technology" to "tech|software|digital|developer|systems|engineer|data"
+        ).firstOrNull { rx("\\b(${it.second})").containsMatchIn(about) }?.first ?: "Misc"
 
         return BusinessCard(
-            name = name,
-            secondaryName = secondaryName,
-            company = company,
-            title = title,
-            phone = primaryPhone,
-            secondaryPhone = secondaryPhone,
-            telephone = telephone,
-            secondaryPhonePerson = secondaryPhonePerson,
-            email = email,
-            website = website,
-            address = address,
-            category = category,
-            cardColor = cardColor,
-            frontTextRaw = fullRawText
+            name = name, secondaryName = second, company = company, title = title,
+            phone = mobiles.getOrNull(0).orEmpty(), secondaryPhone = mobiles.getOrNull(1).orEmpty(),
+            telephone = landline, email = email, website = website,
+            address = address.joinToString(", "), category = category,
+            notes = "", tags = emptyList()
         )
     }
 
-    /**
-     * Creates a test sample business card bitmap for users who don't have a physical
-     * card on hand so they can test front & back scanning and OCR extraction right away.
-     */
     fun createSampleCardBitmap(isBackSide: Boolean): Bitmap {
         val width = 1050
         val height = 600

@@ -29,7 +29,9 @@ import com.example.ui.components.*
 import com.example.ui.viewmodel.CardsUiState
 import com.example.ui.viewmodel.WalletViewModel
 
-private val candy = listOf(Color(0xFFE9DDFF), Color(0xFFFFD9E2), Color(0xFFCDF2D6), Color(0xFFD6E3FF), Color(0xFFFFE7A8))
+private val candy get() = if (com.example.ui.theme.isDarkUi)
+    listOf(Color(0xFF3B2F5C), Color(0xFF532B3A), Color(0xFF1F4430), Color(0xFF213A5E), Color(0xFF4D3C10))
+else listOf(Color(0xFFE9DDFF), Color(0xFFFFD9E2), Color(0xFFCDF2D6), Color(0xFFD6E3FF), Color(0xFFFFE7A8))
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
@@ -59,8 +61,16 @@ fun WalletDeckScreen(viewModel: WalletViewModel, onCardClick: (BusinessCard) -> 
         verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 12.dp)
     ) {
         item {
-            Text(if (selecting) "${selected.size} picked" else "Your people",
-                style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(if (selecting) "${selected.size} picked" else "Your people", Modifier.weight(1f),
+                    style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black)
+                val dark = com.example.ui.theme.isDarkUi
+                MorphButton(if (dark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode, "Switch theme",
+                    MaterialTheme.colorScheme.primaryContainer, 44) {
+                    com.example.ui.theme.darkOverride = !dark
+                    context.getSharedPreferences("cardwallet_prefs", 0).edit().putBoolean("dark", !dark).apply()
+                }
+            }
             Spacer(Modifier.height(12.dp))
             if (selecting) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 val tint = MaterialTheme.colorScheme.primaryContainer
@@ -107,7 +117,7 @@ fun WalletDeckScreen(viewModel: WalletViewModel, onCardClick: (BusinessCard) -> 
                     .padding(if (compact) 12.dp else 18.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Surface(shape = RoundedCornerShape(if (expanded) 30 else 50), color = Color.White, modifier = Modifier.size(52.dp)) {
+                    Surface(shape = RoundedCornerShape(if (expanded) 30 else 50), color = com.example.ui.theme.DarkSurface, modifier = Modifier.size(52.dp)) {
                         Box(contentAlignment = Alignment.Center) {
                             Text(card.name.trim().take(1).uppercase().ifEmpty { "?" }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
                         }
@@ -123,7 +133,7 @@ fun WalletDeckScreen(viewModel: WalletViewModel, onCardClick: (BusinessCard) -> 
                     Card3DView(card = card, modifier = Modifier.fillMaxWidth(), enableDragTilt = true)
                     Spacer(Modifier.height(14.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        val w = Color.White
+                        val w = com.example.ui.theme.DarkSurface
                         if (card.phone.isNotBlank()) {
                             MorphButton(Icons.Rounded.Call, "Call", w) { launch(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", card.phone, null))) }
                             MorphButton(Icons.Rounded.Chat, "WhatsApp", w) { GoogleContactsHelper.openWhatsApp(context, card.phone) }

@@ -47,7 +47,7 @@ fun FloatingDock(selected: Int, onSelect: (Int) -> Unit, onScan: () -> Unit, mod
                     Surface(onClick = { onSelect(i) }, shape = CircleShape,
                         color = if (on) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent) {
                         Row(Modifier.height(48.dp).padding(horizontal = 10.dp)
-                            .animateContentSize(spring(0.55f, 450f)), verticalAlignment = Alignment.CenterVertically) {
+                            .animateContentSize(spring(0.8f, 900f)), verticalAlignment = Alignment.CenterVertically) {
                             Icon(icon, name)
                             if (on) Text("  $name", style = MaterialTheme.typography.labelLarge)
                         }

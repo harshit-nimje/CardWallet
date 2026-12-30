@@ -113,15 +113,7 @@ fun Card3DView(
     )
 
     // Dynamic Orientation Detection from Card Metadata and Image Bounds
-    val isVerticalDetected = remember(card.isVertical, card.frontImageUri, card.backImageUri) {
-        if (card.isVertical) {
-            true
-        } else {
-            val frontVertical = com.example.data.storage.CardImageHelper.isImageVertical(context, card.frontImageUri)
-            val backVertical = com.example.data.storage.CardImageHelper.isImageVertical(context, card.backImageUri)
-            frontVertical ?: backVertical ?: false
-        }
-    }
+    val isVerticalDetected = card.isVertical
 
     // Subtle physical tilt (Apple Wallet inspired: gentle feedback, not exaggerated)
     val animatedDragX by animateFloatAsState(

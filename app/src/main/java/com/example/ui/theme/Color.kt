@@ -1,48 +1,55 @@
 package com.example.ui.theme
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 // Smartly Muted Satisfying Pastel Palette (Non-minty, quiet luxury fintech aesthetic)
-val PastelSand = Color(0xFF6B46D9)          // Warm cashmere sand (Primary brand accent)
-val PastelSandDark = Color(0xFFE9DDFF)
+var isDarkUi by mutableStateOf(false)
+/** null = follow the system */
+var darkOverride by mutableStateOf<Boolean?>(null)
 
-val PastelClay = Color(0xFFB4265A)          // Subdued terracotta / warm clay
-val PastelClayDark = Color(0xFFFFD9E2)
+val PastelSand: Color get() = if (isDarkUi) Color(0xFFCFBCFF) else Color(0xFF6B46D9)
+val PastelSandDark: Color get() = if (isDarkUi) Color(0xFF4A3788) else Color(0xFFE9DDFF)
 
-val PastelLavender = Color(0xFF8E3FB8)      // Soft lavender mist
-val PastelLavenderDark = Color(0xFFF5D9FF)
+val PastelClay: Color get() = if (isDarkUi) Color(0xFFFFB1C8) else Color(0xFFB4265A)
+val PastelClayDark: Color get() = if (isDarkUi) Color(0xFF7B2949) else Color(0xFFFFD9E2)
 
-val PastelSlate = Color(0xFF1F62B8)         // Muted steel slate
-val PastelSlateDark = Color(0xFFD6E3FF)
+val PastelLavender: Color get() = if (isDarkUi) Color(0xFFE3B5FF) else Color(0xFF8E3FB8)
+val PastelLavenderDark: Color get() = if (isDarkUi) Color(0xFF5B2A7A) else Color(0xFFF5D9FF)
 
-val PastelSage = Color(0xFF1F7A45)          // Soft sage stone (Understated, non-neon)
-val PastelSageDark = Color(0xFFCDF2D6)
+val PastelSlate: Color get() = if (isDarkUi) Color(0xFFA8C8FF) else Color(0xFF1F62B8)
+val PastelSlateDark: Color get() = if (isDarkUi) Color(0xFF13468A) else Color(0xFFD6E3FF)
+
+val PastelSage: Color get() = if (isDarkUi) Color(0xFF9BD8A0) else Color(0xFF1F7A45)
+val PastelSageDark: Color get() = if (isDarkUi) Color(0xFF0F5223) else Color(0xFFCDF2D6)
 
 // Backward-compatible semantic pastel aliases (remapped to muted, elegant non-neon tones)
-val PastelMint = PastelSand                 // Remapped away from neon green to sophisticated warm sand
-val PastelMintDark = PastelSandDark
-val PastelPeach = PastelClay
-val PastelPeachDark = PastelClayDark
-val PastelSky = PastelSlate
-val PastelSkyDark = PastelSlateDark
-val PastelRose = Color(0xFFBA1A1A)
-val PastelRoseDark = Color(0xFFFFDAD6)
-val PastelLemon = Color(0xFF8A6100)
-val PastelLemonDark = Color(0xFFFFE7A8)
+val PastelMint: Color get() = PastelSand
+val PastelMintDark: Color get() = PastelSandDark
+val PastelPeach: Color get() = PastelClay
+val PastelPeachDark: Color get() = PastelClayDark
+val PastelSky: Color get() = PastelSlate
+val PastelSkyDark: Color get() = PastelSlateDark
+val PastelRose: Color get() = if (isDarkUi) Color(0xFFFFB4AB) else Color(0xFFBA1A1A)
+val PastelRoseDark: Color get() = if (isDarkUi) Color(0xFF8C1D18) else Color(0xFFFFDAD6)
+val PastelLemon: Color get() = if (isDarkUi) Color(0xFFF5C24C) else Color(0xFF8A6100)
+val PastelLemonDark: Color get() = if (isDarkUi) Color(0xFF5C4300) else Color(0xFFFFE7A8)
 
 // Muted theme aliases for previous high-contrast tokens
-val NeonCyan = PastelSand
-val ElectricPurple = PastelLavender
-val SunsetRose = PastelClay
+val NeonCyan: Color get() = PastelSand
+val ElectricPurple: Color get() = PastelLavender
+val SunsetRose: Color get() = PastelClay
 
 // Pure AMOLED Black & Refined Low-Glare Surfaces
-val DarkBackground = Color(0xFFFFF8F1)
-val DarkSurface = Color(0xFFFFFFFF)
-val DarkSurfaceVariant = Color(0xFFF6ECE4)
-val DarkSurfaceGlass = Color(0xFFFFFBF7)
-val DarkBorder = Color(0xFFEADDD3)
-val DarkDivider = Color(0xFFF0E4DA)
+val DarkBackground: Color get() = if (isDarkUi) Color(0xFF15121C) else Color(0xFFFFF8F1)
+val DarkSurface: Color get() = if (isDarkUi) Color(0xFF211D2B) else Color(0xFFFFFFFF)
+val DarkSurfaceVariant: Color get() = if (isDarkUi) Color(0xFF2C2738) else Color(0xFFF6ECE4)
+val DarkSurfaceGlass: Color get() = if (isDarkUi) Color(0xFF1C1825) else Color(0xFFFFFBF7)
+val DarkBorder: Color get() = if (isDarkUi) Color(0xFF3D374B) else Color(0xFFEADDD3)
+val DarkDivider: Color get() = if (isDarkUi) Color(0xFF332E40) else Color(0xFFF0E4DA)
 
 // Light Theme (Clean Minimal)
 val LightBackground = Color(0xFFF9F9FB)
@@ -50,9 +57,9 @@ val LightSurface = Color(0xFFFFFFFF)
 val LightSurfaceVariant = Color(0xFFF0F1F5)
 val LightBorder = Color(0xFFE2E4EB)
 
-val TextPrimary = Color(0xFF231A2E)
-val TextSecondary = Color(0xFF5C5266)
-val TextMuted = Color(0xFF857A8F)
+val TextPrimary: Color get() = if (isDarkUi) Color(0xFFF1ECF8) else Color(0xFF231A2E)
+val TextSecondary: Color get() = if (isDarkUi) Color(0xFFCAC4D4) else Color(0xFF5C5266)
+val TextMuted: Color get() = if (isDarkUi) Color(0xFF958FA1) else Color(0xFF857A8F)
 
 // Soft Card Gradients - Tactile, Physical, Refined Materials
 // Tactile Card Finishes - Rich Luxury Gradients with High-Contrast Luminous Accents

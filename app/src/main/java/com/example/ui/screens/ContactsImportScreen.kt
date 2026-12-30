@@ -306,7 +306,7 @@ fun ContactsImportScreen(
                             }
                         },
                         enabled = !isBatchImporting,
-                        colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color.White),
+                        colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = com.example.ui.theme.DarkSurface),
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                         modifier = Modifier.testTag("btn_import_all_business")
@@ -469,7 +469,7 @@ private fun ContactRowItem(
                 shape = RoundedCornerShape(10.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
-                    contentColor = Color.White
+                    contentColor = com.example.ui.theme.DarkSurface
                 ),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                 modifier = Modifier.testTag("btn_import_${contact.id}")

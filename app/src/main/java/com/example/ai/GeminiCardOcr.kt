@@ -79,13 +79,14 @@ class GeminiCardOcr {
             11. 'notes': Summarize company offerings or taglines (e.g., 'Laser marking & cutting on all kinds of metals & non metals').
             12. 'category': Industry category (Technology, Finance, Design, Healthcare, Legal, Manufacturing, or Other).
 
+            Never put spaces inside emails or URLs. Use an empty string when unsure; never guess.
             Raw detected OCR text hints:
             $rawOcrHint
             """.trimIndent()
         }
 
         return try {
-            val response = withTimeout(35_000L) {
+            val response = withTimeout(12_000L) {
                 model.generateContent(
                     content {
                         image(bitmap)
@@ -108,8 +109,8 @@ class GeminiCardOcr {
             val phone = json.optString("phone", "").trim()
             val secondaryPhone = json.optString("secondary_phone", "").trim()
             val telephone = json.optString("telephone", "").trim()
-            val email = json.optString("email", "").trim()
-            val website = json.optString("website", "").trim()
+            val email = json.optString("email", "").filterNot { it.isWhitespace() }
+            val website = json.optString("website", "").filterNot { it.isWhitespace() }
             val address = json.optString("address", "").trim()
             val notes = json.optString("notes", "").trim()
             val category = json.optString("category", "Misc").trim()

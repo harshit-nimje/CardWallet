@@ -336,7 +336,7 @@ fun CardDetailScreen(
                 shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelSand,
-                    contentColor = Color.White
+                    contentColor = com.example.ui.theme.DarkSurface
                 )
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -854,7 +854,7 @@ fun CardDetailScreen(
                         },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = PastelSand,
-                            contentColor = Color.White
+                            contentColor = com.example.ui.theme.DarkSurface
                         )
                     ) {
                         Text("Save Contact", fontWeight = FontWeight.Bold)

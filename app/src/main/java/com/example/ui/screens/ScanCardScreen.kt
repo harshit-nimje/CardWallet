@@ -213,10 +213,7 @@ fun ScanCardScreen(
                                 Toast.makeText(context, "QR Scan failed", Toast.LENGTH_SHORT).show()
                             }
                     } else {
-                        if (properlyOrientedBitmap.height > properlyOrientedBitmap.width) {
-                            isVerticalFacing = true
-                        }
-                        viewModel.processScanBitmap(properlyOrientedBitmap, isBack = activeSideTab == 1)
+                        viewModel.processScanBitmap(properlyOrientedBitmap, isBack = activeSideTab == 1, isVertical = isVerticalFacing)
                     }
                 }
             } catch (e: Exception) {
@@ -699,10 +696,7 @@ fun ScanCardScreen(
                             isBackSide = activeSideTab == 1,
                             isVertical = isVerticalFacing,
                             onImageCaptured = { bitmap ->
-                                if (bitmap.height > bitmap.width) {
-                                    isVerticalFacing = true
-                                }
-                                viewModel.processScanBitmap(bitmap, isBack = activeSideTab == 1)
+                                viewModel.processScanBitmap(cropToCard(bitmap, isVerticalFacing), isBack = activeSideTab == 1, isVertical = isVerticalFacing)
                             }
                         )
                     } else {
@@ -735,7 +729,7 @@ fun ScanCardScreen(
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Button(
                                     onClick = { cameraPermissionLauncher.launch(Manifest.permission.CAMERA) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color.White),
+                                    colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = com.example.ui.theme.DarkSurface),
                                     shape = RoundedCornerShape(20.dp)
                                 ) {
                                     Text("Grant Camera Permission", fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -832,7 +826,7 @@ fun ScanCardScreen(
                                                 val matrix = Matrix().apply { postRotate(90f) }
                                                 val rotated = Bitmap.createBitmap(currentBitmap, 0, 0, currentBitmap.width, currentBitmap.height, matrix, true)
                                                 isVerticalFacing = rotated.height > rotated.width
-                                                viewModel.processScanBitmap(rotated, isBack = activeSideTab == 1)
+                                                viewModel.processScanBitmap(rotated, isBack = activeSideTab == 1, isVertical = isVerticalFacing)
                                             },
                                             shape = RoundedCornerShape(16.dp),
                                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
@@ -930,7 +924,7 @@ fun ScanCardScreen(
                                     },
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = PastelMint,
-                                        contentColor = Color.White
+                                        contentColor = com.example.ui.theme.DarkSurface
                                     ),
                                     shape = RoundedCornerShape(16.dp),
                                     modifier = Modifier.fillMaxWidth().height(38.dp)
@@ -1104,7 +1098,7 @@ fun ScanCardScreen(
                     LazyRow(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        val categories = listOf("Misc", "Technology", "Finance", "Design", "Healthcare", "Legal", "Other")
+                        val categories = listOf("Misc", "Technology", "Finance", "Design", "Healthcare", "Legal", "Manufacturing", "Other")
                         items(categories) { cat ->
                             val isSel = currentCard.category.equals(cat, ignoreCase = true)
                             Surface(
@@ -1250,7 +1244,7 @@ fun ScanCardScreen(
                     val finalName = currentCard.name.ifBlank { "Card #${System.currentTimeMillis() % 1000}" }
                     val isVirt = cardMediumMode == 1 || currentCard.isVirtual
                     val finalTags = currentCard.tags
-                    val finalIsVertical = isVerticalFacing || currentCard.isVertical || (frontBitmap != null && frontBitmap!!.height > frontBitmap!!.width)
+                    val finalIsVertical = isVerticalFacing
                     val finalCard = currentCard.copy(
                         name = finalName,
                         isVirtual = isVirt,
@@ -1271,7 +1265,7 @@ fun ScanCardScreen(
                 shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
-                    contentColor = Color.White
+                    contentColor = com.example.ui.theme.DarkSurface
                 )
             ) {
                 Text(
@@ -1307,7 +1301,7 @@ fun ScanCardScreen(
                                 onSaved()
                             }
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = Color.White)
+                        colors = ButtonDefaults.buttonColors(containerColor = PastelMint, contentColor = com.example.ui.theme.DarkSurface)
                     ) {
                         Text("Update Existing", fontWeight = FontWeight.Bold)
                     }
@@ -1672,4 +1666,12 @@ private fun QrCameraViewfinder(
             }
         }
     }
+}
+
+/** Trim a camera frame to the on-screen card guide's shape (centred). */
+private fun cropToCard(src: Bitmap, vertical: Boolean): Bitmap {
+    val ratio = if (vertical) 0.63f else 1.586f
+    val w = minOf(src.width, (src.height * ratio).toInt())
+    val h = minOf(src.height, (w / ratio).toInt())
+    return Bitmap.createBitmap(src, (src.width - w) / 2, (src.height - h) / 2, w, h)
 }

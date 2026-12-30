@@ -122,7 +122,7 @@ fun AuthScreen(
                 text = "Your cards, remembered.",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
-                color = Color(0xFF94A3B8),
+                color = com.example.ui.theme.TextSecondary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp, bottom = 32.dp)
             )
@@ -169,7 +169,7 @@ fun AuthScreen(
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelMint,
-                    contentColor = Color.White
+                    contentColor = com.example.ui.theme.DarkSurface
                 )
             ) {
                 if (isLoading) {
@@ -258,7 +258,7 @@ fun AuthScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Local storage enabled • Export/Import JSON anytime",
+                text = "Guest cards stay on this phone.",
                 color = Color(0xFF64748B),
                 fontSize = 11.sp
             )
@@ -300,7 +300,7 @@ private fun FeatureHighlightRow(
             )
             Text(
                 text = description,
-                color = Color(0xFF94A3B8),
+                color = com.example.ui.theme.TextSecondary,
                 fontSize = 12.sp,
                 lineHeight = 16.sp
             )

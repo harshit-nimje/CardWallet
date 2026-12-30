@@ -459,7 +459,7 @@ fun AiFinderScreen(
                                                 },
                                                 colors = ButtonDefaults.buttonColors(
                                                     containerColor = PastelSand,
-                                                    contentColor = Color.White
+                                                    contentColor = com.example.ui.theme.DarkSurface
                                                 ),
                                                 shape = RoundedCornerShape(20.dp),
                                                 modifier = Modifier.weight(1f)

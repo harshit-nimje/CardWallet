@@ -489,7 +489,7 @@ fun SettingsScreen(
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = PastelMint,
-                                contentColor = Color.White
+                                contentColor = com.example.ui.theme.DarkSurface
                             ),
                             shape = RoundedCornerShape(16.dp)
                         ) {
@@ -507,7 +507,7 @@ fun SettingsScreen(
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = PastelLavender,
-                                contentColor = Color.White
+                                contentColor = com.example.ui.theme.DarkSurface
                             ),
                             shape = RoundedCornerShape(16.dp)
                         ) {
@@ -579,7 +579,7 @@ fun SettingsScreen(
                         },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = PastelMint,
-                            contentColor = Color.White
+                            contentColor = com.example.ui.theme.DarkSurface
                         ),
                         shape = RoundedCornerShape(16.dp)
                     ) {

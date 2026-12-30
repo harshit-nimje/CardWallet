@@ -34,6 +34,7 @@ data class BusinessCard(
     val scaleMode: String = "crop", // "crop" or "fit"
     val websiteUrl: String = "",
     val thumbnailUrl: String = "",
+    val metAt: String = "",
     @ServerTimestamp val createdAt: Timestamp? = null,
     @ServerTimestamp val updatedAt: Timestamp? = null
 )

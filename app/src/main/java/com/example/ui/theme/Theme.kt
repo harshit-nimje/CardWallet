@@ -61,10 +61,10 @@ private val ExpressiveFintechLightColorScheme = lightColorScheme(
 // Material 3 Expressive Shapes (Generous, playful curves)
 val ExpressiveShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(26.dp),
-    extraLarge = RoundedCornerShape(32.dp)
+    small = RoundedCornerShape(16.dp),
+    medium = RoundedCornerShape(24.dp),
+    large = RoundedCornerShape(32.dp),
+    extraLarge = RoundedCornerShape(44.dp)
 )
 
 @Composable

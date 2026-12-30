@@ -13,7 +13,15 @@ object CardImageHelper {
      * (height > width), taking into account EXIF rotation metadata.
      * Uses inJustDecodeBounds so no bitmap memory is allocated.
      */
+    private val verticalCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+
+    // Cached: this is called during composition and reads the file.
     fun isImageVertical(context: Context, uriString: String?): Boolean? {
+        if (uriString.isNullOrBlank()) return null
+        return verticalCache[uriString] ?: readIsVertical(context, uriString)?.also { verticalCache[uriString] = it }
+    }
+
+    private fun readIsVertical(context: Context, uriString: String): Boolean? {
         if (uriString.isNullOrBlank()) return null
         return try {
             val uri = Uri.parse(uriString)

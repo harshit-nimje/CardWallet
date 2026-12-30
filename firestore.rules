@@ -19,6 +19,7 @@ service cloud.firestore {
         && (!('email' in data) || (data.email is string && data.email.size() <= 100))
         && (!('website' in data) || (data.website is string && data.website.size() <= 200))
         && (!('address' in data) || (data.address is string && data.address.size() <= 200))
+        && (!('metAt' in data) || (data.metAt is string && data.metAt.size() <= 200))
         && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
         && (!('category' in data) || (data.category is string && data.category.size() <= 50))
         && (!('cardColor' in data) || (data.cardColor is string && data.cardColor.size() <= 50))

@@ -63,6 +63,7 @@ class CardRepository(
             val job = CoroutineScope(Dispatchers.IO).launch {
                 localUpdateTrigger.collect {
                     val cards = LocalCardStorage.loadCards(context)
+                        .filter { it.userId.isBlank() || it.userId == "guest" }
                     trySend(cards)
                 }
             }
@@ -115,7 +116,7 @@ class CardRepository(
         val payload = createCardPayload(card, uid, isCreate = true)
 
         try {
-            docRef.set(payload).await()
+            docRef.set(payload).addOnFailureListener { Log.e(TAG, "Cloud write failed: ${docRef.path}", it) }
             // Keep local storage in sync as well
             val current = LocalCardStorage.loadCards(context).toMutableList()
             current.removeAll { it.id == cardId }
@@ -152,7 +153,7 @@ class CardRepository(
         val payload = createCardPayload(card, uid, isCreate = false)
 
         try {
-            docRef.update(payload).await()
+            docRef.update(payload).addOnFailureListener { Log.e(TAG, "Cloud write failed: ${docRef.path}", it) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -183,7 +184,7 @@ class CardRepository(
                     "isFavorite" to targetFavorite,
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
-            ).await()
+            ).addOnFailureListener { Log.e(TAG, "Cloud write failed: ${docRef.path}", it) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -204,7 +205,7 @@ class CardRepository(
         val uid = currentUserId() ?: return
         val docRef = db.collection("users").document(uid).collection("cards").document(cardId)
         try {
-            docRef.delete().await()
+            docRef.delete().addOnFailureListener { Log.e(TAG, "Cloud write failed: ${docRef.path}", it) }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -228,6 +229,7 @@ class CardRepository(
             "website" to card.website,
             "address" to card.address,
             "notes" to card.notes,
+            "metAt" to card.metAt,
             "category" to card.category,
             "cardColor" to card.cardColor,
             "frontImageUri" to card.frontImageUri,

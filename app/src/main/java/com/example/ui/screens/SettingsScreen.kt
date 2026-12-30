@@ -26,23 +26,23 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.ContactPage
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.CreditCard
-import androidx.compose.material.icons.filled.FileDownload
-import androidx.compose.material.icons.filled.FileUpload
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.NearMe
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.TouchApp
-import androidx.compose.material.icons.filled.Vibration
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CloudDone
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.ContactPage
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.CreditCard
+import androidx.compose.material.icons.rounded.FileDownload
+import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.NearMe
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.Vibration
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -139,7 +139,7 @@ fun SettingsScreen(
                         .testTag("btn_settings_back")
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = "Back to Wallet",
                         tint = TextPrimary
                     )
@@ -163,7 +163,7 @@ fun SettingsScreen(
             ) {
                 // User Profile & Sync Card
                 Surface(
-                    shape = RoundedCornerShape(18.dp),
+                    shape = RoundedCornerShape(28.dp),
                     color = DarkSurface,
                     border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                     modifier = Modifier.fillMaxWidth()
@@ -207,7 +207,7 @@ fun SettingsScreen(
                                 modifier = Modifier.padding(top = 4.dp)
                             ) {
                                 Icon(
-                                    imageVector = if (isGuest) Icons.Default.CloudOff else Icons.Default.CloudDone,
+                                    imageVector = if (isGuest) Icons.Rounded.CloudOff else Icons.Rounded.CloudDone,
                                     contentDescription = null,
                                     tint = if (isGuest) PastelLavender else PastelSand,
                                     modifier = Modifier.size(14.dp)
@@ -227,7 +227,7 @@ fun SettingsScreen(
                 // Section: Theme & Appearance
                 SettingsSection(title = "THEME & PALETTE") {
                     SettingsSwitchRow(
-                        icon = Icons.Default.AutoAwesome,
+                        icon = Icons.Rounded.AutoAwesome,
                         title = "Material You Dynamic Colors",
                         subtitle = "Harmonize wallet accents with your Android system wallpaper",
                         checked = useMaterialDynamicTheme,
@@ -266,7 +266,7 @@ fun SettingsScreen(
                         palettes.forEach { (key, name, color) ->
                             val isSelected = selectedPaletteTheme == key
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
+                                shape = RoundedCornerShape(16.dp),
                                 color = if (isSelected) color.copy(alpha = 0.2f) else DarkSurfaceVariant,
                                 border = androidx.compose.foundation.BorderStroke(
                                     if (isSelected) 1.5.dp else 1.dp,
@@ -303,21 +303,21 @@ fun SettingsScreen(
                 // Section: Tactile & Motion Experience
                 SettingsSection(title = "TACTILE & MOTION") {
                     SettingsSwitchRow(
-                        icon = Icons.Default.Vibration,
+                        icon = Icons.Rounded.Vibration,
                         title = "Haptic Feedback",
                         subtitle = "Tactile clicks during card swipes, category flipping and focus",
                         checked = hapticsEnabled,
                         onCheckedChange = { viewModel.setHapticsEnabled(it) }
                     )
                     SettingsSwitchRow(
-                        icon = Icons.Default.TouchApp,
+                        icon = Icons.Rounded.TouchApp,
                         title = "3D Card Tilt & Parallax",
                         subtitle = "Fluid physical tilting on cards using responsive gestures",
                         checked = cardTilt3dEnabled,
                         onCheckedChange = { viewModel.setCardTilt3dEnabled(it) }
                     )
                     SettingsSwitchRow(
-                        icon = Icons.Default.Layers,
+                        icon = Icons.Rounded.Layers,
                         title = "Compact Stack Density",
                         subtitle = "Reduce vertical card overlap spacing for faster scrolling",
                         checked = compactStackView,
@@ -328,21 +328,21 @@ fun SettingsScreen(
                 // Section: Intelligent Features & Location
                 SettingsSection(title = "INTELLIGENCE & LOCATION") {
                     SettingsSwitchRow(
-                        icon = Icons.Default.CloudOff,
+                        icon = Icons.Rounded.CloudOff,
                         title = "On-Device Local Model",
                         subtitle = "Fast, private offline semantic search without sending data to cloud",
                         checked = useLocalAiModel,
                         onCheckedChange = { viewModel.setUseLocalAiModel(it) }
                     )
                     SettingsSwitchRow(
-                        icon = Icons.Default.AutoAwesome,
+                        icon = Icons.Rounded.AutoAwesome,
                         title = "Gemini Flash-Lite OCR",
                         subtitle = "Intelligent multimodal correction for clean field parsing",
                         checked = autoGeminiOcr,
                         onCheckedChange = { viewModel.setAutoGeminiOcr(it) }
                     )
                     SettingsSwitchRow(
-                        icon = Icons.Default.NearMe,
+                        icon = Icons.Rounded.NearMe,
                         title = "Show Travel Distance & ETA",
                         subtitle = "Calculate live driving distance and transit time to card addresses",
                         checked = showDistanceEta,
@@ -353,7 +353,7 @@ fun SettingsScreen(
                 // Section: Wallet Maintenance & Local Storage
                 SettingsSection(title = "WALLET DATA & BACKUP") {
                     SettingsActionRow(
-                        icon = Icons.Default.CreditCard,
+                        icon = Icons.Rounded.CreditCard,
                         title = "Wallet Inventory",
                         subtitle = "${filteredCards.size} cards currently in wallet",
                         actionLabel = "View"
@@ -361,7 +361,7 @@ fun SettingsScreen(
                         onBack()
                     }
                     SettingsActionRow(
-                        icon = Icons.Default.Security,
+                        icon = Icons.Rounded.Security,
                         title = "Clean & Deduplicate Cards",
                         subtitle = "Scan wallet for duplicate phone, email, or names and merge them",
                         actionLabel = "Clean"
@@ -375,7 +375,7 @@ fun SettingsScreen(
                         }
                     }
                     SettingsActionRow(
-                        icon = Icons.Default.FileUpload,
+                        icon = Icons.Rounded.FileUpload,
                         title = "Export Wallet (JSON)",
                         subtitle = "Back up all business cards to JSON text or shareable file",
                         actionLabel = "Export"
@@ -384,7 +384,7 @@ fun SettingsScreen(
                         showExportDialog = true
                     }
                     SettingsActionRow(
-                        icon = Icons.Default.FileDownload,
+                        icon = Icons.Rounded.FileDownload,
                         title = "Import Wallet (JSON)",
                         subtitle = "Restore or merge cards from a JSON backup file",
                         actionLabel = "Import"
@@ -397,7 +397,7 @@ fun SettingsScreen(
 
                 // Log Out / Exit Guest Session Button
                 Surface(
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(24.dp),
                     color = DarkSurface,
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelRose.copy(alpha = 0.3f)),
                     modifier = Modifier
@@ -410,7 +410,7 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.Logout,
+                            imageVector = Icons.AutoMirrored.Rounded.Logout,
                             contentDescription = if (isGuest) "Exit Guest Mode" else "Log Out",
                             tint = PastelRose,
                             modifier = Modifier.size(20.dp)
@@ -459,7 +459,7 @@ fun SettingsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(160.dp),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(16.dp),
                             color = DarkSurfaceVariant,
                             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                         ) {
@@ -491,7 +491,7 @@ fun SettingsScreen(
                                 containerColor = PastelMint,
                                 contentColor = Color(0xFF0F172A)
                             ),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(16.dp)
                         ) {
                             Text("Copy JSON", fontWeight = FontWeight.Bold)
                         }
@@ -509,7 +509,7 @@ fun SettingsScreen(
                                 containerColor = PastelLavender,
                                 contentColor = Color(0xFF0F172A)
                             ),
-                            shape = RoundedCornerShape(10.dp)
+                            shape = RoundedCornerShape(16.dp)
                         ) {
                             Text("Share", fontWeight = FontWeight.Bold)
                         }
@@ -521,7 +521,7 @@ fun SettingsScreen(
                     }
                 },
                 containerColor = DarkSurface,
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(24.dp)
             )
         }
 
@@ -551,7 +551,7 @@ fun SettingsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(140.dp),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(16.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
@@ -581,7 +581,7 @@ fun SettingsScreen(
                             containerColor = PastelMint,
                             contentColor = Color(0xFF0F172A)
                         ),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(16.dp)
                     ) {
                         Text("Import Cards", fontWeight = FontWeight.Bold)
                     }
@@ -592,7 +592,7 @@ fun SettingsScreen(
                     }
                 },
                 containerColor = DarkSurface,
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(24.dp)
             )
         }
 
@@ -629,7 +629,7 @@ fun SettingsScreen(
                             containerColor = PastelRose,
                             contentColor = Color.White
                         ),
-                        shape = RoundedCornerShape(10.dp)
+                        shape = RoundedCornerShape(16.dp)
                     ) {
                         Text(if (isGuest) "Exit Session" else "Log Out", fontWeight = FontWeight.Bold)
                     }
@@ -640,7 +640,7 @@ fun SettingsScreen(
                     }
                 },
                 containerColor = DarkSurface,
-                shape = RoundedCornerShape(16.dp)
+                shape = RoundedCornerShape(24.dp)
             )
         }
     }
@@ -661,7 +661,7 @@ private fun SettingsSection(
             modifier = Modifier.padding(start = 4.dp)
         )
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(28.dp),
             color = DarkSurface,
             border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
             modifier = Modifier.fillMaxWidth()

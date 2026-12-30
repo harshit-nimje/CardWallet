@@ -33,7 +33,9 @@ object GoogleContactsHelper {
      * Opens WhatsApp chat with the specified contact.
      */
     fun openWhatsApp(context: Context, rawPhone: String) {
-        val cleanPhone = rawPhone.filter { it.isDigit() }
+        // WhatsApp needs a country code; numbers printed on cards usually omit it
+        val e164 = android.telephony.PhoneNumberUtils.formatNumberToE164(rawPhone, java.util.Locale.getDefault().country)
+        val cleanPhone = (e164 ?: rawPhone).filter { it.isDigit() }
         if (cleanPhone.isBlank()) return
         val url = "https://api.whatsapp.com/send?phone=$cleanPhone"
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {

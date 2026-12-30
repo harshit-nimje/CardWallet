@@ -96,7 +96,15 @@ fun AppRoot(
                 }
             }
 
-            if (currentUser == null && !isGuest) {
+            val prefs = androidx.compose.ui.platform.LocalContext.current
+                .getSharedPreferences("cardwallet_prefs", android.content.Context.MODE_PRIVATE)
+            var onboarded by remember { mutableStateOf(prefs.getBoolean("onboarded", false)) }
+            if (currentUser == null && !isGuest && !onboarded) {
+                com.example.ui.screens.OnboardingScreen(viewModel) {
+                    prefs.edit().putBoolean("onboarded", true).apply()
+                    onboarded = true
+                }
+            } else if (currentUser == null && !isGuest) {
                 AuthScreen(
                     onAuthSuccess = {
                         currentUser = Firebase.auth.currentUser
@@ -136,9 +144,16 @@ fun WalletMainFlow(
     val paletteTheme by viewModel.selectedPaletteTheme.collectAsState()
 
     MyApplicationTheme(darkTheme = true, dynamicColor = useMaterialTheme, palette = paletteTheme) {
+        // System back returns to the wallet instead of closing the app
+        androidx.activity.compose.BackHandler(currentScreen != WalletScreen.Deck) { currentScreen = WalletScreen.Deck }
         AnimatedContent(
             targetState = currentScreen,
-            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            transitionSpec = {
+                val dir = if (targetState == WalletScreen.Deck) -1 else 1
+                val spring = androidx.compose.animation.core.spring<androidx.compose.ui.unit.IntOffset>(0.75f, 380f)
+                (androidx.compose.animation.slideInHorizontally(spring) { dir * it / 5 } + fadeIn()) togetherWith
+                    (androidx.compose.animation.slideOutHorizontally(spring) { -dir * it / 5 } + fadeOut())
+            },
             label = "screen_transition"
         ) { screen ->
             when (screen) {

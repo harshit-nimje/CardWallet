@@ -50,14 +50,14 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Chat
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -220,7 +220,7 @@ fun AiFinderScreen(
                     }
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = "Back",
                         tint = TextSecondary,
                         modifier = Modifier.size(20.dp)
@@ -346,7 +346,7 @@ fun AiFinderScreen(
                     }
                     is AiFinderUiState.Error -> {
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(24.dp),
                             color = DarkSurface,
                             border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE11D48)),
                             modifier = Modifier
@@ -365,7 +365,7 @@ fun AiFinderScreen(
                         val match = state.match
                         if (match.matchedCard != null) {
                             Surface(
-                                shape = RoundedCornerShape(20.dp),
+                                shape = RoundedCornerShape(28.dp),
                                 color = Color(0xEE121218),
                                 border = androidx.compose.foundation.BorderStroke(1.dp, PastelLavender.copy(alpha = 0.6f)),
                                 modifier = Modifier
@@ -383,7 +383,7 @@ fun AiFinderScreen(
                                     ) {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
                                             Icon(
-                                                imageVector = Icons.Default.AutoAwesome,
+                                                imageVector = Icons.Rounded.AutoAwesome,
                                                 contentDescription = null,
                                                 tint = PastelLavender,
                                                 modifier = Modifier.size(16.dp)
@@ -403,7 +403,7 @@ fun AiFinderScreen(
                                             modifier = Modifier.size(28.dp)
                                         ) {
                                             Icon(
-                                                imageVector = Icons.Default.Close,
+                                                imageVector = Icons.Rounded.Close,
                                                 contentDescription = "Clear",
                                                 tint = TextSecondary,
                                                 modifier = Modifier.size(16.dp)
@@ -424,7 +424,7 @@ fun AiFinderScreen(
 
                                     // Why it matches
                                     Surface(
-                                        shape = RoundedCornerShape(14.dp),
+                                        shape = RoundedCornerShape(24.dp),
                                         color = DarkSurfaceVariant,
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
@@ -461,11 +461,11 @@ fun AiFinderScreen(
                                                     containerColor = PastelSand,
                                                     contentColor = Color(0xFF1E1A16)
                                                 ),
-                                                shape = RoundedCornerShape(12.dp),
+                                                shape = RoundedCornerShape(20.dp),
                                                 modifier = Modifier.weight(1f)
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.Default.Call,
+                                                    imageVector = Icons.Rounded.Call,
                                                     contentDescription = null,
                                                     modifier = Modifier.size(16.dp)
                                                 )
@@ -477,12 +477,12 @@ fun AiFinderScreen(
                                                 onClick = {
                                                     GoogleContactsHelper.openWhatsApp(context, match.matchedCard.phone)
                                                 },
-                                                shape = RoundedCornerShape(12.dp),
+                                                shape = RoundedCornerShape(20.dp),
                                                 border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF25D366).copy(alpha = 0.6f)),
                                                 modifier = Modifier.weight(1f)
                                             ) {
                                                 Icon(
-                                                    imageVector = Icons.Default.Chat,
+                                                    imageVector = Icons.Rounded.Chat,
                                                     contentDescription = "WhatsApp",
                                                     tint = Color(0xFF25D366),
                                                     modifier = Modifier.size(16.dp)
@@ -496,7 +496,7 @@ fun AiFinderScreen(
                             }
                         } else {
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = RoundedCornerShape(24.dp),
                                 color = DarkSurface,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -539,7 +539,7 @@ fun AiFinderScreen(
                 ) {
                     // Sparkle icon (✦)
                     Icon(
-                        imageVector = Icons.Default.AutoAwesome,
+                        imageVector = Icons.Rounded.AutoAwesome,
                         contentDescription = null,
                         tint = PastelLavender,
                         modifier = Modifier.size(20.dp)
@@ -602,7 +602,7 @@ fun AiFinderScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Default.ArrowUpward,
+                                imageVector = Icons.Rounded.ArrowUpward,
                                 contentDescription = "Search",
                                 tint = if (queryText.isNotBlank()) Color.White else Color(0x66FFFFFF),
                                 modifier = Modifier.size(20.dp)

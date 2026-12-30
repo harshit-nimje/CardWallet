@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -103,7 +104,10 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
                     card.name.contains(query, ignoreCase = true) ||
                     card.company.contains(query, ignoreCase = true) ||
                     card.title.contains(query, ignoreCase = true) ||
+                    card.phone.contains(query) ||
+                    card.email.contains(query, ignoreCase = true) ||
                     card.notes.contains(query, ignoreCase = true) ||
+                    card.metAt.contains(query, ignoreCase = true) ||
                     card.tags.any { it.contains(query, ignoreCase = true) }
             val matchesType = when (typeFilter) {
                 "PHYSICAL" -> !card.isVirtual && !card.tags.any { it.equals("virtual", ignoreCase = true) }
@@ -118,7 +122,7 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
             CardSortOrder.NAME_ASC -> filtered.sortedBy { it.name.lowercase() }
             CardSortOrder.COMPANY_ASC -> filtered.sortedBy { it.company.lowercase() }
         }
-    }.stateIn(
+    }.flowOn(kotlinx.coroutines.Dispatchers.Default).stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000L),
         initialValue = emptyList()

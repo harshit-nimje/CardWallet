@@ -36,6 +36,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import com.example.ui.components.tactile
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -45,29 +47,29 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Call
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.CreditCard
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Flip
-import androidx.compose.material.icons.filled.Label
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PersonAdd
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.rounded.Chat
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CreditCard
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.Flip
+import androidx.compose.material.icons.rounded.Label
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.QrCode
+import androidx.compose.material.icons.rounded.QrCodeScanner
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Tune
 import com.example.data.export.VCardExporter
 import com.example.ui.components.CardQrDialog
 import androidx.compose.material3.AlertDialog
@@ -220,7 +222,7 @@ fun WalletDeckScreen(
                             modifier = Modifier.size(36.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Close,
+                                imageVector = Icons.Rounded.Close,
                                 contentDescription = "Cancel Selection",
                                 tint = TextPrimary
                             )
@@ -256,7 +258,7 @@ fun WalletDeckScreen(
                             modifier = Modifier.size(38.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Share,
+                                imageVector = Icons.Rounded.Share,
                                 contentDescription = "Export vCards (.vcf)",
                                 tint = if (selectedCardIds.isNotEmpty()) PastelSand else TextMuted
                             )
@@ -274,7 +276,7 @@ fun WalletDeckScreen(
                             modifier = Modifier.size(38.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Description,
+                                imageVector = Icons.Rounded.Description,
                                 contentDescription = "Export CSV",
                                 tint = if (selectedCardIds.isNotEmpty()) PastelMint else TextMuted
                             )
@@ -286,7 +288,7 @@ fun WalletDeckScreen(
                             modifier = Modifier.size(38.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Label,
+                                imageVector = Icons.Rounded.Label,
                                 contentDescription = "Add Tag",
                                 tint = if (selectedCardIds.isNotEmpty()) PastelSand else TextMuted
                             )
@@ -298,7 +300,7 @@ fun WalletDeckScreen(
                             modifier = Modifier.size(38.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Delete,
+                                imageVector = Icons.Rounded.Delete,
                                 contentDescription = "Delete Selected",
                                 tint = if (selectedCardIds.isNotEmpty()) PastelRose else TextMuted
                             )
@@ -323,7 +325,7 @@ fun WalletDeckScreen(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Default.CreditCard,
+                                    imageVector = Icons.Rounded.CreditCard,
                                     contentDescription = "Wallet",
                                     tint = PastelSand,
                                     modifier = Modifier.size(18.dp)
@@ -351,7 +353,7 @@ fun WalletDeckScreen(
                             .testTag("btn_open_settings")
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Tune,
+                            imageVector = Icons.Rounded.Tune,
                             contentDescription = "Wallet Settings & Customizations",
                             tint = TextSecondary,
                             modifier = Modifier.size(20.dp)
@@ -369,7 +371,7 @@ fun WalletDeckScreen(
                 },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Search,
+                        imageVector = Icons.Rounded.Search,
                         contentDescription = null,
                         tint = PastelSand,
                         modifier = Modifier.size(18.dp)
@@ -401,8 +403,8 @@ fun WalletDeckScreen(
             ) {
                 listOf(
                     Triple("ALL", "All Cards", null),
-                    Triple("PHYSICAL", "Physical", Icons.Default.CreditCard),
-                    Triple("VIRTUAL", "Virtual", Icons.Default.Language)
+                    Triple("PHYSICAL", "Physical", Icons.Rounded.CreditCard),
+                    Triple("VIRTUAL", "Virtual", Icons.Rounded.Language)
                 ).forEach { (typeKey, label, icon) ->
                     val isSelected = cardTypeFilter == typeKey
                     Surface(
@@ -548,7 +550,7 @@ fun WalletDeckScreen(
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Icon(
-                                                imageVector = Icons.Default.CreditCard,
+                                                imageVector = Icons.Rounded.CreditCard,
                                                 contentDescription = null,
                                                 tint = PastelLavender,
                                                 modifier = Modifier.size(32.dp)
@@ -596,9 +598,16 @@ fun WalletDeckScreen(
                                     val isFlipped = activeFlipStates[card.id] ?: false
                                     val isSelected = selectedCardIds.contains(card.id)
 
-                                    val scale by animateFloatAsState(
-                                        targetValue = if (isFocused || isSelected) 1.02f else 1.0f,
-                                        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+                                    val press = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                                    val pressed by press.collectIsPressedAsState()
+                                    // M3 Expressive: springy press, and corners morph on focus
+                                    val corner by androidx.compose.animation.core.animateDpAsState(
+                                        if (pressed) 16.dp else if (isFocused || isSelected) 36.dp else 24.dp,
+                                        spring(dampingRatio = 0.6f, stiffness = 500f), label = "corner"
+                                    )
+                                    val scale = animateFloatAsState(
+                                        targetValue = if (pressed) 0.95f else if (isFocused || isSelected) 1.02f else 1.0f,
+                                        animationSpec = spring(dampingRatio = 0.5f, stiffness = 600f),
                                         label = "card_focus_scale"
                                     )
 
@@ -613,18 +622,22 @@ fun WalletDeckScreen(
 
                                      Box(
                                         modifier = Modifier
+                                            .animateItem()
                                             .fillMaxWidth()
+                                            .tactile(depth = 7f, sink = 0f)
                                             .graphicsLayer {
-                                                scaleX = scale
-                                                scaleY = scale
+                                                scaleX = scale.value
+                                                scaleY = scale.value
                                             }
                                             .border(
                                                 width = if (isFocused || isSelected) 2.dp else 1.dp,
                                                 color = borderStrokeColor,
-                                                shape = RoundedCornerShape(18.dp)
+                                                shape = RoundedCornerShape(corner)
                                             )
-                                            .clip(RoundedCornerShape(18.dp))
+                                            .clip(RoundedCornerShape(corner))
                                             .combinedClickable(
+                                                interactionSource = press,
+                                                indication = androidx.compose.material3.ripple(),
                                                 onClick = {
                                                     if (isSelectionMode) {
                                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -758,7 +771,7 @@ fun WalletDeckScreen(
                                                 if (isSelected) {
                                                     Box(contentAlignment = Alignment.Center) {
                                                         Icon(
-                                                            imageVector = Icons.Default.Check,
+                                                            imageVector = Icons.Rounded.Check,
                                                             contentDescription = "Selected",
                                                             tint = Color(0xFF1E1A16),
                                                             modifier = Modifier.size(16.dp)
@@ -1034,7 +1047,7 @@ fun WalletDeckScreen(
                                 }
                         ) {
                             Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(imageVector = Icons.Default.Person, contentDescription = null, tint = PastelSand, modifier = Modifier.size(18.dp))
+                                Icon(imageVector = Icons.Rounded.Person, contentDescription = null, tint = PastelSand, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
                                     Text(text = card.name, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -1055,7 +1068,7 @@ fun WalletDeckScreen(
                                 }
                         ) {
                             Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(imageVector = Icons.Default.Person, contentDescription = null, tint = PastelLavender, modifier = Modifier.size(18.dp))
+                                Icon(imageVector = Icons.Rounded.Person, contentDescription = null, tint = PastelLavender, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column {
                                     Text(text = card.secondaryName, color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.sp)
@@ -1149,7 +1162,7 @@ private fun FloatingActionDock(
                     modifier = Modifier.size(28.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Close,
+                        imageVector = Icons.Rounded.Close,
                         contentDescription = "Unfocus",
                         tint = TextSecondary,
                         modifier = Modifier.size(16.dp)
@@ -1174,7 +1187,7 @@ private fun FloatingActionDock(
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
-                        Icon(imageVector = Icons.Default.Call, contentDescription = null, tint = PastelSand, modifier = Modifier.size(14.dp))
+                        Icon(imageVector = Icons.Rounded.Call, contentDescription = null, tint = PastelSand, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text("Call", color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                     }
@@ -1186,7 +1199,7 @@ private fun FloatingActionDock(
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
-                        Icon(imageVector = Icons.Default.Chat, contentDescription = null, tint = PastelMint, modifier = Modifier.size(14.dp))
+                        Icon(imageVector = Icons.Rounded.Chat, contentDescription = null, tint = PastelMint, modifier = Modifier.size(14.dp))
                         Spacer(modifier = Modifier.width(4.dp))
                         Text("WhatsApp", color = TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                     }
@@ -1202,7 +1215,7 @@ private fun FloatingActionDock(
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
-                        Icon(imageVector = Icons.Default.Email, contentDescription = "Email", tint = PastelLavender, modifier = Modifier.size(14.dp))
+                        Icon(imageVector = Icons.Rounded.Email, contentDescription = "Email", tint = PastelLavender, modifier = Modifier.size(14.dp))
                     }
                 }
 
@@ -1212,7 +1225,7 @@ private fun FloatingActionDock(
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                 ) {
-                    Icon(imageVector = Icons.Default.Flip, contentDescription = "Flip", tint = PastelClay, modifier = Modifier.size(14.dp))
+                    Icon(imageVector = Icons.Rounded.Flip, contentDescription = "Flip", tint = PastelClay, modifier = Modifier.size(14.dp))
                 }
 
                 if (card.address.isNotBlank()) {
@@ -1222,7 +1235,7 @@ private fun FloatingActionDock(
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
-                        Icon(imageVector = Icons.Default.Place, contentDescription = "Directions", tint = PastelSlate, modifier = Modifier.size(14.dp))
+                        Icon(imageVector = Icons.Rounded.Place, contentDescription = "Directions", tint = PastelSlate, modifier = Modifier.size(14.dp))
                     }
                 }
 
@@ -1232,7 +1245,7 @@ private fun FloatingActionDock(
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelSand.copy(alpha = 0.5f))
                 ) {
-                    Icon(imageVector = Icons.Default.QrCode, contentDescription = "vCard QR", tint = PastelSand, modifier = Modifier.size(14.dp))
+                    Icon(imageVector = Icons.Rounded.QrCode, contentDescription = "vCard QR", tint = PastelSand, modifier = Modifier.size(14.dp))
                 }
             }
 
@@ -1249,7 +1262,7 @@ private fun FloatingActionDock(
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(vertical = 8.dp)
                 ) {
-                    Icon(imageVector = Icons.Default.PersonAdd, contentDescription = null, modifier = Modifier.size(15.dp))
+                    Icon(imageVector = Icons.Rounded.PersonAdd, contentDescription = null, modifier = Modifier.size(15.dp))
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Save Contact", fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                 }
@@ -1267,7 +1280,7 @@ private fun FloatingActionDock(
                     onClick = onDelete,
                     modifier = Modifier.size(34.dp)
                 ) {
-                    Icon(imageVector = Icons.Default.Delete, contentDescription = "Delete", tint = PastelRose, modifier = Modifier.size(17.dp))
+                    Icon(imageVector = Icons.Rounded.Delete, contentDescription = "Delete", tint = PastelRose, modifier = Modifier.size(17.dp))
                 }
             }
         }
@@ -1301,7 +1314,7 @@ private fun PillBottomNavbar(
         ) {
             // 1. Wallet Tab
             PillNavItem(
-                icon = Icons.Default.CreditCard,
+                icon = Icons.Rounded.CreditCard,
                 contentDescription = "Cards",
                 isSelected = selectedTab == 0,
                 onClick = { /* already on cards */ },
@@ -1310,7 +1323,7 @@ private fun PillBottomNavbar(
 
             // 2. AI Assistant Tab
             PillNavItem(
-                icon = Icons.Default.AutoAwesome,
+                icon = Icons.Rounded.AutoAwesome,
                 contentDescription = "AI Finder",
                 isSelected = selectedTab == 1,
                 onClick = onAiSearchClick,
@@ -1329,7 +1342,7 @@ private fun PillBottomNavbar(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = Icons.Rounded.Add,
                         contentDescription = "Scan or Add Business Card",
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(24.dp)
@@ -1339,7 +1352,7 @@ private fun PillBottomNavbar(
 
             // 4. Contacts Import Tab
             PillNavItem(
-                icon = Icons.Default.PersonAdd,
+                icon = Icons.Rounded.PersonAdd,
                 contentDescription = "Contacts",
                 isSelected = selectedTab == 3,
                 onClick = onContactsClick,
@@ -1348,7 +1361,7 @@ private fun PillBottomNavbar(
 
             // 5. Settings Tab
             PillNavItem(
-                icon = Icons.Default.Settings,
+                icon = Icons.Rounded.Settings,
                 contentDescription = "Settings",
                 isSelected = selectedTab == 4,
                 onClick = onSettingsClick,
@@ -1369,6 +1382,10 @@ private fun PillNavItem(
     onClick: () -> Unit,
     testTag: String
 ) {
+    // Selected tab stretches into a pill with a little overshoot
+    val width by androidx.compose.animation.core.animateDpAsState(
+        if (isSelected) 64.dp else 44.dp, spring(dampingRatio = 0.55f, stiffness = 500f), label = "nav_width"
+    )
     Surface(
         shape = CircleShape,
         color = if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f) else Color.Transparent,
@@ -1377,7 +1394,7 @@ private fun PillNavItem(
             if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent
         ),
         modifier = Modifier
-            .size(44.dp)
+            .size(width = width, height = 44.dp)
             .clip(CircleShape)
             .clickable { onClick() }
             .testTag(testTag)

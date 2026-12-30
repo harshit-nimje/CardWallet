@@ -1,0 +1,43 @@
+# Changelog
+
+## 2.0.0 — 2026-12-30
+
+### Motion and touch
+- Cards, buttons and chips tilt toward your finger and spring back; the wallet list animates reorders.
+
+### Onboarding
+- Three reasons to use CardWallet, then two setup choices. Skippable, shown once.
+- Shorter sign-in screen; new mascot-card vector art.
+
+### Icons
+- Rounded icon set across the app.
+
+### Sync and data safety
+- Saving, editing and deleting no longer wait for the server, so they work offline.
+- Guest mode no longer shows cards cached from a signed-in account.
+- Local saves are atomic (no wiped wallet if the app dies mid-save).
+
+### Met at
+- New "Met at" field: editable, searchable, synced, and added to the follow-up reminder.
+
+### Screens
+- Rounder shapes on Scan, Detail, Settings and AI Finder.
+
+### Performance
+- Removed the per-card motion sensor (tilt-with-phone effect is gone).
+- Card flips and press animations are read in the draw phase.
+- Card image orientation is cached; search filtering runs off the UI thread.
+- Gallery photos are downsampled before scanning.
+
+### Fixed
+- System back now returns to the wallet instead of closing the app.
+- WhatsApp adds the country code (from the phone's region) to local numbers.
+- Search matches phone numbers and email addresses.
+
+### Design
+- Material 3 Expressive-style palette and larger corner shapes.
+- Wallet cards squish on press and morph corners on focus.
+- Bottom navigation stretches the selected tab; screens spring-slide.
+
+### Added
+- "Remind me to follow up in 3 days" on card details (opens your calendar, prefilled).

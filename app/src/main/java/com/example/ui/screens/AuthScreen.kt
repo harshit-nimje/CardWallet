@@ -19,10 +19,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CreditCard
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.rounded.CreditCard
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -100,7 +100,7 @@ fun AuthScreen(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.CreditCard,
+                        imageVector = Icons.Rounded.CreditCard,
                         contentDescription = "Wallet Icon",
                         tint = NeonCyan,
                         modifier = Modifier.size(48.dp)
@@ -119,42 +119,13 @@ fun AuthScreen(
             )
 
             Text(
-                text = "Next-Gen 3D Business Card Wallet & AI Networking",
+                text = "Your cards, remembered.",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 color = Color(0xFF94A3B8),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp, bottom = 32.dp)
             )
-
-            // Features Card
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
-                color = DarkSurface,
-                border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
-            ) {
-                Column(
-                    modifier = Modifier.padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    FeatureHighlightRow(
-                        icon = Icons.Default.Security,
-                        title = "Smart AI Matchmaking",
-                        description = "Instantly find the right person for any project or business need using advanced AI retrieval across your deck."
-                    )
-                    FeatureHighlightRow(
-                        icon = Icons.Default.Sync,
-                        title = "Precision OCR Scanning",
-                        description = "Extract complex physical cards with multi-sided scanning, site metadata fetching, and automatic vCard parsing."
-                    )
-                    FeatureHighlightRow(
-                        icon = Icons.Default.CreditCard,
-                        title = "Seamless CRM Integration",
-                        description = "Export to Google Contacts, start WhatsApp chats, or launch navigation with zero friction from any card."
-                    )
-                }
-            }
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -213,7 +184,7 @@ fun AuthScreen(
                         horizontalArrangement = Arrangement.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Lock,
+                            imageVector = Icons.Rounded.Lock,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
@@ -271,7 +242,7 @@ fun AuthScreen(
                     horizontalArrangement = Arrangement.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.CreditCard,
+                        imageVector = Icons.Rounded.CreditCard,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                         tint = PastelLavender

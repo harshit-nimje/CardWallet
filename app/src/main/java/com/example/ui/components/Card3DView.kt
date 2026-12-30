@@ -31,14 +31,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Flip
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Nfc
-import androidx.compose.material.icons.filled.Phone
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.QrCode2
-import androidx.compose.material.icons.filled.Verified
+import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.Flip
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Nfc
+import androidx.compose.material.icons.rounded.Phone
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.QrCode2
+import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -90,8 +90,6 @@ fun Card3DView(
     var isFlipped by remember(initialFlipped) { mutableStateOf(initialFlipped) }
     var dragTiltX by remember { mutableFloatStateOf(0f) }
     var dragTiltY by remember { mutableFloatStateOf(0f) }
-    var sensorTiltX by remember { mutableFloatStateOf(0f) }
-    var sensorTiltY by remember { mutableFloatStateOf(0f) }
 
     // Haptic soundscape / tactile tap when card is flipped
     LaunchedEffect(isFlipped) {
@@ -100,50 +98,12 @@ fun Card3DView(
         }
     }
 
-    // Physical Gyro / Accelerometer sensor parallax
-    DisposableEffect(isInteractive) {
-        if (!isInteractive) return@DisposableEffect onDispose {}
-        val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
-        val rotationSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
-            ?: sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-
-        val listener = object : SensorEventListener {
-            override fun onSensorChanged(event: SensorEvent?) {
-                if (event == null) return
-                if (event.sensor.type == Sensor.TYPE_ROTATION_VECTOR) {
-                    val rMatrix = FloatArray(9)
-                    SensorManager.getRotationMatrixFromVector(rMatrix, event.values)
-                    val orientation = FloatArray(3)
-                    SensorManager.getOrientation(rMatrix, orientation)
-                    val pitchDeg = Math.toDegrees(orientation[1].toDouble()).toFloat()
-                    val rollDeg = Math.toDegrees(orientation[2].toDouble()).toFloat()
-                    sensorTiltX = (pitchDeg * 0.12f).coerceIn(-4f, 4f)
-                    sensorTiltY = (-rollDeg * 0.12f).coerceIn(-4f, 4f)
-                } else if (event.sensor.type == Sensor.TYPE_ACCELEROMETER) {
-                    val ax = event.values[0]
-                    val ay = event.values[1]
-                    sensorTiltY = (-ax * 0.35f).coerceIn(-4f, 4f)
-                    sensorTiltX = (ay * 0.35f).coerceIn(-4f, 4f)
-                }
-            }
-            override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
-        }
-
-        if (rotationSensor != null) {
-            sensorManager?.registerListener(listener, rotationSensor, SensorManager.SENSOR_DELAY_UI)
-        }
-
-        onDispose {
-            sensorManager?.unregisterListener(listener)
-        }
-    }
-
     // Face culling: when flip exceeds 90 degrees, show Back face
     val isBackSideFacing = initialFlipped || (isFlipped && !initialFlipped) // simplified for logic below
 
     // Physical, responsive flip animation
     val targetFlip = if (isFlipped) 180f else 0f
-    val animatedFlipY by animateFloatAsState(
+    val flipY = animateFloatAsState(
         targetValue = targetFlip,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioLowBouncy,
@@ -175,9 +135,7 @@ fun Card3DView(
         label = "dragY"
     )
 
-    val flipRadians = Math.toRadians(animatedFlipY.toDouble()).toFloat()
-    val midFlipLift = sin(flipRadians)
-    val dynamicElevation = (8 + (midFlipLift * 10)).dp
+    val dynamicElevation = 8.dp
 
     val density = LocalDensity.current.density
     val brush = CardGradients.getBrush(card.cardColor)
@@ -185,10 +143,10 @@ fun Card3DView(
     val darkAccent = CardGradients.getAccentDarkColor(card.cardColor)
 
     // Face culling: when flip exceeds 90 degrees, show Back face
-    val isBackSideFacingActual = animatedFlipY > 90f
+    val isBackSideFacingActual by remember { androidx.compose.runtime.derivedStateOf { flipY.value > 90f } }
 
-    val totalTiltX = (animatedDragX + externalTiltX + sensorTiltX).coerceIn(-7f, 7f)
-    val totalTiltY = (animatedDragY + externalTiltY + sensorTiltY).coerceIn(-7f, 7f)
+    val totalTiltX = (animatedDragX + externalTiltX).coerceIn(-7f, 7f)
+    val totalTiltY = (animatedDragY + externalTiltY).coerceIn(-7f, 7f)
 
     // Holographic sheen light reflection sweep
     val sheenSweepOffset = ((totalTiltY * 22f) + (totalTiltX * 14f)).coerceIn(-180f, 180f)
@@ -207,7 +165,7 @@ fun Card3DView(
                 spotColor = if (isBackSideFacingActual) pastelAccent.copy(alpha = 0.2f) else darkAccent.copy(alpha = 0.25f)
             )
             .graphicsLayer {
-                rotationY = animatedFlipY + totalTiltY
+                rotationY = flipY.value + totalTiltY
                 rotationX = -totalTiltX
                 cameraDistance = 14f * density
             }
@@ -356,7 +314,7 @@ private fun ScannedCardFrontLook(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Verified,
+                            imageVector = Icons.Rounded.Verified,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(12.dp)
@@ -383,7 +341,7 @@ private fun ScannedCardFrontLook(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Language,
+                                imageVector = Icons.Rounded.Language,
                                 contentDescription = null,
                                 tint = Color.White,
                                 modifier = Modifier.size(10.dp)
@@ -414,7 +372,7 @@ private fun ScannedCardFrontLook(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Default.Flip,
+                                imageVector = Icons.Rounded.Flip,
                                 contentDescription = "Flip",
                                 tint = Color.White,
                                 modifier = Modifier.size(16.dp)
@@ -459,7 +417,7 @@ private fun ScannedCardBackLook(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.Flip,
+                        imageVector = Icons.Rounded.Flip,
                         contentDescription = "Flip to front",
                         tint = Color.White,
                         modifier = Modifier.size(16.dp)
@@ -496,7 +454,7 @@ private fun CleanCardFrontContent(
                 MetallicEmvChip()
                 Spacer(modifier = Modifier.width(8.dp))
                 Icon(
-                    imageVector = Icons.Default.Nfc,
+                    imageVector = Icons.Rounded.Nfc,
                     contentDescription = null,
                     tint = pastelAccent.copy(alpha = 0.9f),
                     modifier = Modifier.size(18.dp)
@@ -530,7 +488,7 @@ private fun CleanCardFrontContent(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Language,
+                                imageVector = Icons.Rounded.Language,
                                 contentDescription = null,
                                 tint = Color.White,
                                 modifier = Modifier.size(10.dp)
@@ -561,7 +519,7 @@ private fun CleanCardFrontContent(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Default.Flip,
+                                imageVector = Icons.Rounded.Flip,
                                 contentDescription = "Flip",
                                 tint = Color.White,
                                 modifier = Modifier.size(16.dp)
@@ -646,7 +604,7 @@ private fun CleanCardFrontContent(
                 if (card.phone.isNotBlank()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Phone,
+                            imageVector = Icons.Rounded.Phone,
                             contentDescription = null,
                             tint = pastelAccent,
                             modifier = Modifier.size(13.dp)
@@ -667,7 +625,7 @@ private fun CleanCardFrontContent(
                 if (card.email.isNotBlank()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Email,
+                            imageVector = Icons.Rounded.Email,
                             contentDescription = null,
                             tint = pastelAccent,
                             modifier = Modifier.size(13.dp)
@@ -712,7 +670,7 @@ private fun CleanCardBackContent(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Default.Verified,
+                    imageVector = Icons.Rounded.Verified,
                     contentDescription = null,
                     tint = pastelAccent,
                     modifier = Modifier.size(15.dp)
@@ -738,7 +696,7 @@ private fun CleanCardBackContent(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Default.Flip,
+                            imageVector = Icons.Rounded.Flip,
                             contentDescription = "Flip back",
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)
@@ -756,7 +714,7 @@ private fun CleanCardBackContent(
             if (card.website.isNotBlank()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.Language,
+                        imageVector = Icons.Rounded.Language,
                         contentDescription = null,
                         tint = pastelAccent,
                         modifier = Modifier.size(13.dp)
@@ -776,7 +734,7 @@ private fun CleanCardBackContent(
             if (card.address.isNotBlank()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.Place,
+                        imageVector = Icons.Rounded.Place,
                         contentDescription = null,
                         tint = Color(0xFF94A3B8),
                         modifier = Modifier.size(13.dp)
@@ -841,7 +799,7 @@ private fun CleanCardBackContent(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Default.QrCode2,
+                        imageVector = Icons.Rounded.QrCode2,
                         contentDescription = "QR",
                         tint = Color(0xFF0F172A),
                         modifier = Modifier.size(20.dp)

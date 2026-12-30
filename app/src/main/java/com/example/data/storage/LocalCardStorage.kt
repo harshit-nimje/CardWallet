@@ -27,7 +27,10 @@ object LocalCardStorage {
         try {
             val file = File(context.filesDir, FILE_NAME)
             val jsonString = exportCardsToJson(cards)
-            file.writeText(jsonString)
+            // write-then-rename so a crash mid-save cannot wipe the wallet
+            val tmp = File(context.filesDir, "$FILE_NAME.tmp")
+            tmp.writeText(jsonString)
+            check(tmp.renameTo(file)) { "rename failed" }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to save local cards", e)
         }
@@ -55,6 +58,7 @@ object LocalCardStorage {
             obj.put("website", card.website)
             obj.put("address", card.address)
             obj.put("notes", card.notes)
+            obj.put("metAt", card.metAt)
             obj.put("category", card.category)
             obj.put("cardColor", card.cardColor)
             obj.put("frontImageUri", card.frontImageUri)
@@ -117,6 +121,7 @@ object LocalCardStorage {
                     website = obj.optString("website", ""),
                     address = obj.optString("address", ""),
                     notes = obj.optString("notes", ""),
+                    metAt = obj.optString("metAt", ""),
                     category = obj.optString("category", "Technology"),
                     cardColor = obj.optString("cardColor", "obsidian_gold"),
                     frontImageUri = obj.optString("frontImageUri", ""),

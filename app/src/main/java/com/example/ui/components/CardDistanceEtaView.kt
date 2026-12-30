@@ -25,11 +25,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DirectionsCar
-import androidx.compose.material.icons.filled.DirectionsTransit
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.NearMe
+import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.DirectionsTransit
+import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.Navigation
+import androidx.compose.material.icons.rounded.NearMe
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -167,7 +167,7 @@ fun CardDistanceEtaView(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.NearMe,
+                        imageVector = Icons.Rounded.NearMe,
                         contentDescription = null,
                         tint = PastelPeach,
                         modifier = Modifier.size(16.dp)
@@ -303,7 +303,7 @@ fun CardDistanceEtaView(
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(
-                                    imageVector = Icons.Default.DirectionsCar,
+                                    imageVector = Icons.Rounded.DirectionsCar,
                                     contentDescription = null,
                                     tint = PastelMint,
                                     modifier = Modifier.size(14.dp)
@@ -339,7 +339,7 @@ fun CardDistanceEtaView(
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelSand.copy(alpha = 0.5f))
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Navigation,
+                        imageVector = Icons.Rounded.Navigation,
                         contentDescription = null,
                         tint = PastelSand,
                         modifier = Modifier.size(16.dp)

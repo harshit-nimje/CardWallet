@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import android.content.Intent
+import com.example.ui.components.tactile
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -32,17 +33,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Directions
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.PersonAdd
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Directions
+import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.material.icons.rounded.Place
+import androidx.compose.material.icons.rounded.QrCode
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -84,7 +85,7 @@ import com.example.ui.theme.PastelPeach
 import com.example.ui.theme.PastelRose
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.material.icons.filled.Chat
+import androidx.compose.material.icons.rounded.Chat
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import com.example.ui.components.CardQrDialog
@@ -146,7 +147,7 @@ fun CardDetailScreen(
                     .testTag("btn_back_detail")
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = "Back",
                     tint = Color.White
                 )
@@ -171,7 +172,7 @@ fun CardDetailScreen(
                         .testTag("btn_delete_card")
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = Icons.Rounded.Delete,
                         contentDescription = "Delete card",
                         tint = PastelRose.copy(alpha = 0.8f)
                     )
@@ -186,6 +187,28 @@ fun CardDetailScreen(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // Follow-up: the thing a plain contact entry never does
+            androidx.compose.material3.FilledTonalButton(
+                onClick = {
+                    val start = System.currentTimeMillis() + 3 * 24 * 60 * 60 * 1000L
+                    val intent = Intent(Intent.ACTION_INSERT, android.provider.CalendarContract.Events.CONTENT_URI)
+                        .putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, start)
+                        .putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, start + 15 * 60 * 1000L)
+                        .putExtra(android.provider.CalendarContract.Events.TITLE, "Follow up with ${currentCard.name}")
+                        .putExtra(
+                            android.provider.CalendarContract.Events.DESCRIPTION,
+                            listOf(currentCard.metAt, currentCard.company, currentCard.phone, currentCard.email, currentCard.notes)
+                                .filter { it.isNotBlank() }.joinToString("\n")
+                        )
+                    try {
+                        context.startActivity(intent)
+                    } catch (e: android.content.ActivityNotFoundException) {
+                        android.widget.Toast.makeText(context, "No calendar app found", android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().height(56.dp).tactile()
+            ) { androidx.compose.material3.Text("Remind me to follow up in 3 days") }
+
             Card3DView(
                 card = currentCard,
                 isInteractive = true,
@@ -309,7 +332,7 @@ fun CardDetailScreen(
                     .fillMaxWidth()
                     .height(52.dp)
                     .testTag("btn_save_to_contacts"),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelSand,
                     contentColor = Color(0xFF1E1A16)
@@ -317,7 +340,7 @@ fun CardDetailScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Default.PersonAdd,
+                        imageVector = Icons.Rounded.PersonAdd,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp)
                     )
@@ -342,13 +365,13 @@ fun CardDetailScreen(
                             val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phoneToUse"))
                             context.startActivity(intent)
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(20.dp),
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Call,
+                            imageVector = Icons.Rounded.Call,
                             contentDescription = "Call",
                             tint = PastelSand,
                             modifier = Modifier.size(15.dp)
@@ -369,13 +392,13 @@ fun CardDetailScreen(
                         onClick = {
                             GoogleContactsHelper.openWhatsApp(context, phoneToUse)
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(20.dp),
                         modifier = Modifier.weight(1.2f),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF25D366).copy(alpha = 0.5f))
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Chat,
+                            imageVector = Icons.Rounded.Chat,
                             contentDescription = "WhatsApp",
                             tint = Color(0xFF25D366),
                             modifier = Modifier.size(15.dp)
@@ -398,13 +421,13 @@ fun CardDetailScreen(
                             val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${currentCard.email}"))
                             context.startActivity(intent)
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(20.dp),
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Email,
+                            imageVector = Icons.Rounded.Email,
                             contentDescription = "Email",
                             tint = PastelLavender,
                             modifier = Modifier.size(15.dp)
@@ -428,13 +451,13 @@ fun CardDetailScreen(
                             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                             context.startActivity(intent)
                         },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(20.dp),
                         modifier = Modifier.weight(1f),
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Language,
+                            imageVector = Icons.Rounded.Language,
                             contentDescription = "Website",
                             tint = PastelSky,
                             modifier = Modifier.size(15.dp)
@@ -463,12 +486,12 @@ fun CardDetailScreen(
                         }
                         context.startActivity(Intent.createChooser(sendIntent, "Share Business Card"))
                     },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(20.dp),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Share,
+                        imageVector = Icons.Rounded.Share,
                         contentDescription = "Share",
                         tint = Color.White,
                         modifier = Modifier.size(15.dp)
@@ -477,12 +500,12 @@ fun CardDetailScreen(
 
                 OutlinedButton(
                     onClick = { showQrDialog = true },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(20.dp),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelSand.copy(alpha = 0.5f))
                 ) {
                     Icon(
-                        imageVector = Icons.Default.QrCode,
+                        imageVector = Icons.Rounded.QrCode,
                         contentDescription = "vCard QR",
                         tint = PastelSand,
                         modifier = Modifier.size(15.dp)
@@ -493,7 +516,7 @@ fun CardDetailScreen(
             // Lively Pastel Finish Palette Picker
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(28.dp),
                 color = DarkSurface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
             ) {
@@ -515,12 +538,12 @@ fun CardDetailScreen(
                             Box(
                                 modifier = Modifier
                                     .size(48.dp)
-                                    .clip(RoundedCornerShape(14.dp))
+                                    .clip(RoundedCornerShape(24.dp))
                                     .background(brush)
                                     .border(
                                         width = if (isSelected) 2.5.dp else 1.dp,
                                         color = if (isSelected) Color.White else Color.Transparent,
-                                        shape = RoundedCornerShape(14.dp)
+                                        shape = RoundedCornerShape(24.dp)
                                     )
                                     .clickable {
                                         currentCard = currentCard.copy(cardColor = key)
@@ -530,7 +553,7 @@ fun CardDetailScreen(
                             ) {
                                 if (isSelected) {
                                     Icon(
-                                        imageVector = Icons.Default.Check,
+                                        imageVector = Icons.Rounded.Check,
                                         contentDescription = "Selected",
                                         tint = Color(0xFF0F172A),
                                         modifier = Modifier.size(20.dp)
@@ -544,7 +567,7 @@ fun CardDetailScreen(
 
             if (currentCard.isVirtual) {
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(24.dp),
                     color = PastelLavender.copy(alpha = 0.12f),
                     border = androidx.compose.foundation.BorderStroke(1.dp, PastelLavender.copy(alpha = 0.35f)),
                     modifier = Modifier.fillMaxWidth()
@@ -560,7 +583,7 @@ fun CardDetailScreen(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Default.Language,
+                                    imageVector = Icons.Rounded.Language,
                                     contentDescription = null,
                                     tint = PastelLavender,
                                     modifier = Modifier.size(20.dp)
@@ -589,7 +612,7 @@ fun CardDetailScreen(
             // Contact Details Card
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(28.dp),
                 color = DarkSurface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
             ) {
@@ -690,6 +713,13 @@ fun CardDetailScreen(
                             colors = detailOutlinedColors()
                         )
                         OutlinedTextField(
+                            value = currentCard.metAt,
+                            onValueChange = { currentCard = currentCard.copy(metAt = it.take(200)) },
+                            label = { Text("Met at (event or place)") },
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = detailOutlinedColors()
+                        )
+                        OutlinedTextField(
                             value = currentCard.notes,
                             onValueChange = { currentCard = currentCard.copy(notes = it) },
                             label = { Text("Notes") },
@@ -736,7 +766,7 @@ fun CardDetailScreen(
                                 }
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(16.dp),
                                         color = DarkSurfaceVariant,
                                         border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder),
                                         modifier = Modifier
@@ -747,7 +777,7 @@ fun CardDetailScreen(
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Icon(
-                                                imageVector = Icons.Default.Place,
+                                                imageVector = Icons.Rounded.Place,
                                                 contentDescription = "Open in Maps",
                                                 tint = PastelSand,
                                                 modifier = Modifier.size(20.dp)
@@ -756,7 +786,7 @@ fun CardDetailScreen(
                                     }
 
                                     Surface(
-                                        shape = RoundedCornerShape(10.dp),
+                                        shape = RoundedCornerShape(16.dp),
                                         color = PastelMint.copy(alpha = 0.15f),
                                         border = androidx.compose.foundation.BorderStroke(1.dp, PastelMint.copy(alpha = 0.5f)),
                                         modifier = Modifier
@@ -767,7 +797,7 @@ fun CardDetailScreen(
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Icon(
-                                                imageVector = Icons.Default.Directions,
+                                                imageVector = Icons.Rounded.Directions,
                                                 contentDescription = "Turn-by-turn Navigation",
                                                 tint = PastelMint,
                                                 modifier = Modifier.size(20.dp)
@@ -778,6 +808,9 @@ fun CardDetailScreen(
                             }
                         }
 
+                        if (currentCard.metAt.isNotBlank()) {
+                            DetailItem(label = "Met at", value = currentCard.metAt)
+                        }
                         if (currentCard.notes.isNotBlank()) {
                             DetailItem(label = "Meeting & Networking Notes", value = currentCard.notes)
                         }

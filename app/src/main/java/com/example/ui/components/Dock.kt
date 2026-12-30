@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 fun MorphButton(icon: ImageVector, label: String, color: androidx.compose.ui.graphics.Color, size: Int = 52, onClick: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
-    val corner by animateIntAsState(if (pressed) 22 else 50, spring(0.4f, 500f), label = "morph")
+    val corner by animateIntAsState(if (pressed) 18 else 30, spring(0.4f, 500f), label = "morph")
     val scale = animateFloatAsState(if (pressed) 0.86f else 1f, spring(0.4f, 600f), label = "squish")
     Surface(color = color, shape = RoundedCornerShape(corner.coerceIn(0, 50)), modifier = Modifier
         .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
@@ -40,11 +40,11 @@ private val tabs = listOf("Wallet" to Icons.Rounded.Style, "Find" to Icons.Round
 @Composable
 fun FloatingDock(selected: Int, onSelect: (Int) -> Unit, onScan: () -> Unit, modifier: Modifier = Modifier) {
     Row(modifier.navigationBarsPadding().padding(8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, shadowElevation = 8.dp) {
+        Surface(shape = com.example.ui.theme.ExpressiveShapes.medium, color = MaterialTheme.colorScheme.primaryContainer, shadowElevation = 8.dp) {
             Row(Modifier.padding(6.dp), Arrangement.spacedBy(2.dp)) {
                 tabs.forEachIndexed { i, (name, icon) ->
                     val on = i == selected
-                    Surface(onClick = { onSelect(i) }, shape = CircleShape,
+                    Surface(onClick = { onSelect(i) }, shape = com.example.ui.theme.ExpressiveShapes.small,
                         color = if (on) MaterialTheme.colorScheme.primary else androidx.compose.ui.graphics.Color.Transparent) {
                         Row(Modifier.height(48.dp).padding(horizontal = 10.dp)
                             .animateContentSize(spring(0.8f, 900f)), verticalAlignment = Alignment.CenterVertically) {

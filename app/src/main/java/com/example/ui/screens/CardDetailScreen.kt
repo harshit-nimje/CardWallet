@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.sharedCard
 import com.example.ui.theme.TextPrimary
 import android.content.Intent
 import com.example.ui.components.tactile
@@ -188,6 +189,18 @@ fun CardDetailScreen(
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            Card3DView(
+                card = currentCard,
+                isInteractive = true,
+                enableDragTilt = true,
+                showFlipButton = true,
+                onCardClick = null,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .sharedCard(currentCard.id)
+                    .padding(vertical = 4.dp)
+            )
+
             // Follow-up: the thing a plain contact entry never does
             androidx.compose.material3.FilledTonalButton(
                 onClick = {
@@ -209,17 +222,6 @@ fun CardDetailScreen(
                 },
                 modifier = Modifier.fillMaxWidth().height(56.dp).tactile()
             ) { androidx.compose.material3.Text("Remind me to follow up in 3 days") }
-
-            Card3DView(
-                card = currentCard,
-                isInteractive = true,
-                enableDragTilt = true,
-                showFlipButton = true,
-                onCardClick = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp)
-            )
 
             var activePersonName by remember(currentCard) { mutableStateOf(currentCard.name) }
             var activePersonPhone by remember(currentCard) { mutableStateOf(currentCard.phone) }
@@ -244,7 +246,7 @@ fun CardDetailScreen(
                         // Person 1 Chip
                         val isPerson1Selected = activePersonName == currentCard.name
                         Surface(
-                            shape = CircleShape,
+                            shape = com.example.ui.theme.ExpressiveShapes.small,
                             color = if (isPerson1Selected) PastelSand.copy(alpha = 0.2f) else DarkSurface,
                             border = androidx.compose.foundation.BorderStroke(
                                 1.dp,
@@ -252,7 +254,7 @@ fun CardDetailScreen(
                             ),
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(CircleShape)
+                                .clip(com.example.ui.theme.ExpressiveShapes.small)
                                 .combinedClickable(
                                     onClick = {
                                         activePersonName = currentCard.name
@@ -281,7 +283,7 @@ fun CardDetailScreen(
                         // Person 2 Chip
                         val isPerson2Selected = activePersonName == currentCard.secondaryName
                         Surface(
-                            shape = CircleShape,
+                            shape = com.example.ui.theme.ExpressiveShapes.small,
                             color = if (isPerson2Selected) PastelSand.copy(alpha = 0.2f) else DarkSurface,
                             border = androidx.compose.foundation.BorderStroke(
                                 1.dp,
@@ -289,7 +291,7 @@ fun CardDetailScreen(
                             ),
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(CircleShape)
+                                .clip(com.example.ui.theme.ExpressiveShapes.small)
                                 .combinedClickable(
                                     onClick = {
                                         activePersonName = currentCard.secondaryName
@@ -331,9 +333,9 @@ fun CardDetailScreen(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp)
+                    .height(56.dp)
                     .testTag("btn_save_to_contacts"),
-                shape = com.example.ui.theme.ExpressiveShapes.medium,
+                shape = com.example.ui.theme.ExpressiveShapes.small,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = PastelSand,
                     contentColor = com.example.ui.theme.DarkSurface
@@ -354,163 +356,29 @@ fun CardDetailScreen(
                 }
             }
 
-            // Quick Contact Communication Row (Call, WhatsApp, Email, Website, Share)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                if (activePersonPhone.isNotBlank() || currentCard.phone.isNotBlank()) {
-                    val phoneToUse = if (activePersonPhone.isNotBlank()) activePersonPhone else currentCard.phone
-                    OutlinedButton(
-                        onClick = {
-                            val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phoneToUse"))
-                            context.startActivity(intent)
-                        },
-                        shape = com.example.ui.theme.ExpressiveShapes.medium,
-                        modifier = Modifier.weight(1f),
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
+            val phoneToUse = activePersonPhone.ifBlank { currentCard.phone }
+            val actions = listOfNotNull<Triple<androidx.compose.ui.graphics.vector.ImageVector, String, () -> Unit>>(
+                if (phoneToUse.isBlank()) null else Triple(Icons.Rounded.Call, "Call", { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phoneToUse, null))) }),
+                if (phoneToUse.isBlank()) null else Triple(Icons.Rounded.Chat, "WhatsApp", { GoogleContactsHelper.openWhatsApp(context, phoneToUse); Unit }),
+                if (currentCard.email.isBlank()) null else Triple(Icons.Rounded.Email, "Email", { context.startActivity(Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", currentCard.email, null))) }),
+                Triple(Icons.Rounded.Share, "Share", {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
+                        "${currentCard.name} - ${currentCard.title} at ${currentCard.company}\nPhone: ${currentCard.phone}\nEmail: ${currentCard.email}")
+                    context.startActivity(Intent.createChooser(send, "Share Business Card"))
+                }),
+                Triple(Icons.Rounded.QrCode, "QR", { showQrDialog = true })
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                actions.forEach { (icon, label, run) ->
+                    androidx.compose.material3.FilledTonalButton(
+                        onClick = run, shape = com.example.ui.theme.ExpressiveShapes.small, contentPadding = PaddingValues(4.dp),
+                        modifier = Modifier.weight(1f).height(68.dp).tactile()
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Call,
-                            contentDescription = "Call",
-                            tint = PastelSand,
-                            modifier = Modifier.size(15.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "Call",
-                            color = TextPrimary,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                    }
-
-                    // Direct WhatsApp Action Button
-                    OutlinedButton(
-                        onClick = {
-                            GoogleContactsHelper.openWhatsApp(context, phoneToUse)
-                        },
-                        shape = com.example.ui.theme.ExpressiveShapes.medium,
-                        modifier = Modifier.weight(1.2f),
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF25D366).copy(alpha = 0.5f))
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Chat,
-                            contentDescription = "WhatsApp",
-                            tint = Color(0xFF25D366),
-                            modifier = Modifier.size(15.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "WhatsApp",
-                            color = TextPrimary,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                    }
-                }
-
-                if (currentCard.email.isNotBlank()) {
-                    OutlinedButton(
-                        onClick = {
-                            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${currentCard.email}"))
-                            context.startActivity(intent)
-                        },
-                        shape = com.example.ui.theme.ExpressiveShapes.medium,
-                        modifier = Modifier.weight(1f),
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Email,
-                            contentDescription = "Email",
-                            tint = PastelLavender,
-                            modifier = Modifier.size(15.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "Email",
-                            color = TextPrimary,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                    }
-                }
-
-                if (currentCard.website.isNotBlank()) {
-                    OutlinedButton(
-                        onClick = {
-                            val url = if (!currentCard.website.startsWith("http")) "https://${currentCard.website}" else currentCard.website
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                            context.startActivity(intent)
-                        },
-                        shape = com.example.ui.theme.ExpressiveShapes.medium,
-                        modifier = Modifier.weight(1f),
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Language,
-                            contentDescription = "Website",
-                            tint = PastelSky,
-                            modifier = Modifier.size(15.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "Web",
-                            color = TextPrimary,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            softWrap = false
-                        )
-                    }
-                }
-
-                OutlinedButton(
-                    onClick = {
-                        val sendIntent = Intent().apply {
-                            action = Intent.ACTION_SEND
-                            putExtra(
-                                Intent.EXTRA_TEXT,
-                                "${currentCard.name} - ${currentCard.title} at ${currentCard.company}\nPhone: ${currentCard.phone}\nEmail: ${currentCard.email}"
-                            )
-                            type = "text/plain"
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(icon, null, Modifier.size(22.dp))
+                            Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1)
                         }
-                        context.startActivity(Intent.createChooser(sendIntent, "Share Business Card"))
-                    },
-                    shape = com.example.ui.theme.ExpressiveShapes.medium,
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, DarkBorder)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Share,
-                        contentDescription = "Share",
-                        tint = TextPrimary,
-                        modifier = Modifier.size(15.dp)
-                    )
-                }
-
-                OutlinedButton(
-                    onClick = { showQrDialog = true },
-                    shape = com.example.ui.theme.ExpressiveShapes.medium,
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, PastelSand.copy(alpha = 0.5f))
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.QrCode,
-                        contentDescription = "vCard QR",
-                        tint = PastelSand,
-                        modifier = Modifier.size(15.dp)
-                    )
+                    }
                 }
             }
 
@@ -539,12 +407,12 @@ fun CardDetailScreen(
                             Box(
                                 modifier = Modifier
                                     .size(48.dp)
-                                    .clip(com.example.ui.theme.ExpressiveShapes.medium)
+                                    .clip(com.example.ui.theme.ExpressiveShapes.small)
                                     .background(brush)
                                     .border(
                                         width = if (isSelected) 2.5.dp else 1.dp,
                                         color = if (isSelected) TextPrimary else Color.Transparent,
-                                        shape = com.example.ui.theme.ExpressiveShapes.medium
+                                        shape = com.example.ui.theme.ExpressiveShapes.small
                                     )
                                     .clickable {
                                         currentCard = currentCard.copy(cardColor = key)
@@ -578,7 +446,7 @@ fun CardDetailScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Surface(
-                            shape = CircleShape,
+                            shape = com.example.ui.theme.ExpressiveShapes.small,
                             color = PastelLavender.copy(alpha = 0.25f),
                             modifier = Modifier.size(36.dp)
                         ) {
@@ -765,7 +633,7 @@ fun CardDetailScreen(
                                         modifier = Modifier.padding(top = 2.dp)
                                     )
                                 }
-                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Row(Modifier.padding(start = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Surface(
                                         shape = com.example.ui.theme.ExpressiveShapes.small,
                                         color = DarkSurfaceVariant,

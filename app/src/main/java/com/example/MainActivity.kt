@@ -159,15 +159,19 @@ fun WalletMainFlow(
         androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
         val fadeInSpec = androidx.compose.material3.MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val fadeOutSpec = androidx.compose.material3.MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+        val saved = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+        androidx.compose.animation.SharedTransitionLayout {
+        val shared = this
         AnimatedContent(
             targetState = currentScreen,
             transitionSpec = { fadeIn(fadeInSpec) togetherWith fadeOut(fadeOutSpec) },
             label = "screen_transition"
         ) { screen ->
+            androidx.compose.runtime.CompositionLocalProvider(com.example.ui.components.LocalShared provides shared, com.example.ui.components.LocalScreenScope provides this) {
             androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().padding(bottom = if (screen in tabs.drop(1)) 96.dp else 0.dp)) {
             when (screen) {
                 is WalletScreen.Deck -> {
-                    WalletDeckScreen(viewModel) { card -> currentScreen = WalletScreen.Detail(card) }
+                    saved.SaveableStateProvider("deck") { WalletDeckScreen(viewModel) { card -> currentScreen = WalletScreen.Detail(card) } }
                 }
                 is WalletScreen.Detail -> {
                     CardDetailScreen(
@@ -212,6 +216,8 @@ fun WalletMainFlow(
                     )
                 }
             }
+        }
+        }
         }
         }
         androidx.compose.animation.AnimatedVisibility(

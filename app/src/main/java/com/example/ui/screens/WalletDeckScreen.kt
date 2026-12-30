@@ -83,12 +83,13 @@ fun WalletDeckScreen(viewModel: WalletViewModel, onCardClick: (BusinessCard) -> 
                 MorphButton(Icons.Rounded.Close, "Done", tint) { viewModel.clearSelection() }
             } else {
                 TextField(query, viewModel::onSearchQueryChanged, Modifier.fillMaxWidth(), singleLine = true,
-                    shape = CircleShape, placeholder = { Text("Name, skill, place…") },
+                    shape = com.example.ui.theme.ExpressiveShapes.small, placeholder = { Text("Name, skill, place…") },
                     leadingIcon = { Icon(Icons.Rounded.Search, null) },
                     colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("ALL" to "All", "PHYSICAL" to "Paper", "VIRTUAL" to "Digital").forEach { (key, label) ->
-                        androidx.compose.material3.ToggleButton(filter == key, { viewModel.setCardTypeFilter(key) }, Modifier.tactile()) { Text(label) }
+                        androidx.compose.material3.ToggleButton(filter == key, { viewModel.setCardTypeFilter(key) }, Modifier.tactile(),
+                            shapes = androidx.compose.material3.ToggleButtonDefaults.shapes(com.example.ui.theme.ExpressiveShapes.small, com.example.ui.theme.ExpressiveShapes.extraSmall, com.example.ui.theme.ExpressiveShapes.small)) { Text(label) }
                     }
                 }
             }
@@ -102,48 +103,24 @@ fun WalletDeckScreen(viewModel: WalletViewModel, onCardClick: (BusinessCard) -> 
             }
         }
         items(cards, key = { it.id }) { card ->
-            val expanded = open == card.id && !selecting
             val picked = card.id in selected
-            val corner by animateDpAsState(if (expanded || picked) 44.dp else 28.dp, spring(0.5f, 400f), label = "corner")
-            Column(
+            Row(
                 Modifier.animateItem(placementSpec = spring(0.7f, 350f)).fillMaxWidth().tactile(depth = 5f)
-                    .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
+                    .clip(com.example.ui.theme.ExpressiveShapes.medium)
                     .background(if (picked) MaterialTheme.colorScheme.inversePrimary else candy[Math.floorMod(card.id.hashCode(), candy.size)])
                     .combinedClickable(
-                        onClick = { if (selecting) viewModel.toggleCardSelection(card.id) else open = if (expanded) null else card.id },
+                        onClick = { if (selecting) viewModel.toggleCardSelection(card.id) else onCardClick(card) },
                         onLongClick = { viewModel.startSelectionMode(card.id) }
                     )
-                    .animateContentSize(spring(0.65f, 380f))
-                    .padding(if (compact) 12.dp else 18.dp)
+                    .padding(if (compact) 8.dp else 12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Surface(shape = RoundedCornerShape(if (expanded) 30 else 50), color = com.example.ui.theme.DarkSurface, modifier = Modifier.size(52.dp)) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(card.name.trim().take(1).uppercase().ifEmpty { "?" }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
-                        }
-                    }
-                    Column(Modifier.padding(start = 14.dp)) {
-                        Text(card.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1)
-                        val line = listOf(card.title, card.company).filter { it.isNotBlank() }.joinToString(" · ")
-                        if (line.isNotBlank()) Text(line, maxLines = 1)
-                    }
-                }
-                if (expanded) {
-                    Spacer(Modifier.height(14.dp))
-                    Card3DView(card = card, modifier = Modifier.fillMaxWidth(), enableDragTilt = true)
-                    Spacer(Modifier.height(14.dp))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        val w = com.example.ui.theme.DarkSurface
-                        if (card.phone.isNotBlank()) {
-                            MorphButton(Icons.Rounded.Call, "Call", w) { launch(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", card.phone, null))) }
-                            MorphButton(Icons.Rounded.Chat, "WhatsApp", w) { GoogleContactsHelper.openWhatsApp(context, card.phone) }
-                        }
-                        if (card.email.isNotBlank()) MorphButton(Icons.Rounded.Email, "Email", w) { launch(Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", card.email, null))) }
-                        if (card.address.isNotBlank()) MorphButton(Icons.Rounded.Place, "Directions", w) { GoogleContactsHelper.openDirectionsInMaps(context, card.address) }
-                        MorphButton(Icons.Rounded.QrCode2, "QR code", w) { qr = card }
-                        MorphButton(Icons.Rounded.PersonAdd, "Save to contacts", w) { GoogleContactsHelper.saveContact(context, card) }
-                        MorphButton(Icons.Rounded.Edit, "Details", w) { onCardClick(card) }
-                        MorphButton(Icons.Rounded.Delete, "Delete", w) { delete = card }
+                com.example.ui.components.CardThumb(card)
+                Column(Modifier.weight(1f).padding(start = 16.dp)) {
+                    val ellipsis = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    Text(card.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = ellipsis)
+                    listOf(card.title, card.company).filter { it.isNotBlank() && !it.equals(card.name, ignoreCase = true) }.forEach {
+                        Text(it, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = ellipsis)
                     }
                 }
             }

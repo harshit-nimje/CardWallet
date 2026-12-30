@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0 — 2026-12-30
+
+### Motion
+- Tapping a card in the list morphs its thumbnail into the detail card (shared-element transition).
+- Wallet rows are a single line again; the card opens on tap instead of expanding in place.
+- The wallet list state survives the round trip to a card and back.
+- Expressive shape tokens on the dock, the search field and the filter toggle buttons.
+
 ## 2.3.0 — 2026-12-30
 
 ### Material 3 Expressive

@@ -495,8 +495,8 @@ class WalletViewModel(application: Application) : AndroidViewModel(application) 
             _isOcrProcessing.value = true
             _ocrEngineStatus.value = "Analyzing with Gemini Flash-Lite..."
             try {
-                val imageUri = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { CardOcrHelper.saveBitmapToStorage(
-                    context = getApplication() },
+                val imageUri = CardOcrHelper.saveBitmapToStorage(
+                    context = getApplication(),
                     bitmap = bitmap,
                     prefix = if (isBack) "card_back" else "card_front"
                 )
